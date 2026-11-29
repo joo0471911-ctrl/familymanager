@@ -236,7 +236,7 @@
         var Component = new Function('DCLogic', scriptEl.textContent + '\nreturn Component;')(DCLogic);
         applyHelmet(tpl.querySelector('helmet'));
 
-        document.title = (doc.title || 'Thala');
+        document.title = (doc.title || 'ফ্যামিলি ম্যানেজার');
         document.body.classList.toggle('phone', preview.width <= 500);
 
         var inst = new Component({});

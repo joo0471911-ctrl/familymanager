@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<title>Thala অ্যাপ</title>
+<title>ফ্যামিলি ম্যানেজার অ্যাপ</title>
 <script src="./support.js"></script>
 <script>
 /* Standalone hosting: this file is a Claude Design page. If it is opened directly (no design runtime), hand over to index.html, which renders it with dc-lite.js. */
@@ -27,7 +27,7 @@ button{cursor:pointer;transition:filter .12s}
 button:hover:not(:disabled){filter:brightness(.96)}
 button:active:not(:disabled){filter:brightness(.9)}
 button:disabled{opacity:.5;cursor:not-allowed}
-button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[role=dialog]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .pk:focus-within{outline:3px solid #1B4FA0;outline-offset:2px}
 .dish-wrap{animation:dishIn .7s cubic-bezier(.2,.8,.25,1) both}
 .dish-img{animation:dishZoom 14s ease-in-out infinite alternate}
@@ -49,12 +49,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 <div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#FAF8F2;color:#1E2A22;font-family:'Noto Sans Bengali','Noto Sans',system-ui,sans-serif;display:flex;flex-direction:column">
 
 <sc-if value="{{showWelcome}}" hint-placeholder-val="{{true}}">
-<div style="flex:1;display:flex;flex-direction:column;background:#3F7D2B;color:#FFFFFF;padding:48px 28px 36px;box-sizing:border-box;gap:20px">
-<span style="font-size:22px;font-weight:700;letter-spacing:0.5px">Thala</span>
+<div style="flex:1;display:flex;flex-direction:column;background:linear-gradient(rgba(10,52,36,0.66),rgba(10,52,36,0.86)),url(bg.jpg) center/cover;color:#FFFFFF;padding:40px 28px 36px;box-sizing:border-box;gap:20px">
+<div style="display:flex;align-items:center;gap:14px"><img src="logo.png" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.35)"><span style="display:flex;flex-direction:column"><span style="font-size:24px;font-weight:700;line-height:1.2">ফ্যামিলি ম্যানেজার</span><span style="font-size:14px;color:#E3F1DD">আয় · ব্যয় · সঞ্চয়ের হিসাব</span></span></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px">
 <span style="font-size:16px;font-weight:500;color:#FFFFFF">আপনার ৭ দিনের মিল প্ল্যান, কয়েক সেকেন্ডে</span>
 <h1 style="margin:0;font-size:46px;line-height:1.15;font-weight:700">Eat well,<br>spend less.</h1>
-<p style="margin:0;font-size:18px;line-height:1.6;color:#F3F8EE">ফ্যামিলি, মাসিক বাজেট আর বাজার বলুন। Thala বানিয়ে দেবে সাপ্তাহিক খাবারের প্ল্যান, প্রত্যেকের ক্যালোরির হিসাব আর টাকার হিসাবসহ গ্রোসারি লিস্ট।</p>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#F3F8EE">ফ্যামিলি, মাসিক বাজেট আর বাজার বলুন। ফ্যামিলি ম্যানেজার বানিয়ে দেবে সাপ্তাহিক খাবারের প্ল্যান, প্রত্যেকের ক্যালোরির হিসাব আর টাকার হিসাবসহ গ্রোসারি লিস্ট।</p>
 </div>
 <button type="button" onClick="{{goApp}}" style="min-height:56px;border-radius:14px;border:none;background:#FFFFFF;color:#2E5F1F;font-size:18px;font-weight:700;cursor:pointer">শুরু করুন · Get started</button>
 <span style="font-size:14px;text-align:center;color:#FFFFFF">ফ্রি শুরু করা যায়।</span>
@@ -65,20 +65,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 <div style="flex:1;min-height:0;display:flex;flex-direction:column">
 
 <div style="padding:18px 20px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #E3DECF;background:#FAF8F2">
-<h1 style="margin:0;font-size:24px;font-weight:700">{{pageTitle}}</h1>
-<span style="font-size:16px;font-weight:700;color:#2E5F1F">Thala</span>
+<h1 style="margin:0;font-size:22px;font-weight:700;min-width:0">{{pageTitle}}</h1>
+<span style="display:flex;align-items:center;gap:6px;flex:none"><img src="logo.png" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:8px"><span style="font-size:14px;font-weight:700;color:#2E5F1F;white-space:nowrap">ফ্যামিলি ম্যানেজার</span></span>
 </div>
 
-<sc-if value="{{showGrocery}}" hint-placeholder-val="{{false}}">
-<div style="padding:8px 20px 10px;background:#F1ECDD;border-bottom:1px solid #E3DECF;display:flex;flex-direction:column;gap:5px" aria-label="বাজারের সারসংক্ষেপ">
-<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap">
-<span style="font-size:14px;color:#3F4A43">{{checkedText}} · <strong style="font-size:17px;color:#2E5F1F">{{spentText}}</strong></span>
-<span style="font-size:14px;color:#3F4A43">বাকি <strong style="font-size:17px;color:#1E2A22">{{remainText}}</strong></span>
-</div>
-<div style="height:6px;border-radius:999px;background:#D9D3C1;overflow:hidden"><div style="height:100%;border-radius:999px;background:#2E5F1F;width:{{spentPct}}"></div></div>
-<span style="font-size:13px;color:#3F4A43">সপ্তাহ {{weekTotalText}} · মাসে প্রায় {{monthTotalText}} / বাজেট {{monthBudgetText}}</span>
-</div>
-</sc-if>
 
 <div style="flex:1;min-height:0;overflow-y:auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px">
 
@@ -90,7 +80,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
 <label style="display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.28);color:#22FF88">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M20 20l-3.5-3.5"/></svg>
-<input id="hubSearch" type="search" aria-label="প্রজেক্ট সার্চ" placeholder="খুঁজুন..." value="{{hub.query}}" onInput="{{hub.onSearch}}" style="width:96px;background:transparent;border:0;outline:0;color:#FFFFFF;font-size:16px;font-family:inherit">
+<input id="hubSearch" type="search" aria-label="প্রজেক্ট সার্চ" placeholder="খুঁজুন..." value="{{hub.query}}" onInput="{{hub.onSearch}}" style="width:96px;min-height:44px;background:transparent;border:0;color:#FFFFFF;font-size:16px;font-family:inherit">
 </label>
 <button type="button" onClick="{{hub.openEdit}}" aria-label="নির্বাচিত কার্ড এডিট করুন" title="নির্বাচিত কার্ড এডিট করুন" class="hub-btn" style="width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.07);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
 <button type="button" onClick="{{hub.toggle}}" aria-expanded="{{hub.open}}" aria-controls="hubBody" aria-label="{{hub.toggleLabel}}" title="{{hub.toggleLabel}}" class="hub-btn" style="width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(34,255,136,0.6);background:rgba(34,255,136,0.12);color:#22FF88;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{hub.chevStyle}}"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -110,7 +100,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 <span aria-hidden="true" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="{{k.monoStyle}}">{{k.letter}}</span></span>
 <span style="position:relative;display:flex;flex-direction:column;gap:5px;pointer-events:none">
 <span style="font-size:14px;font-weight:700;line-height:1.2;text-shadow:0 2px 6px rgba(0,0,0,0.85);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{k.name}}</span>
-<span style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span style="font-size:12px;color:#E3EAF1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">{{k.domain}}</span><a href="{{k.href}}" target="_blank" rel="noopener noreferrer" aria-label="{{k.openLabel}}" style="pointer-events:auto;position:relative;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;margin:-8px -4px -8px 0;border-radius:999px;background:#22FF88;color:#06130B;font-size:13px;font-weight:700;text-decoration:none">খুলুন</a></span>
+<span style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span style="font-size:12px;color:#E3EAF1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">{{k.domain}}</span><a href="{{k.href}}" target="_blank" rel="noopener noreferrer" aria-label="{{k.openLabel}}" style="pointer-events:auto;position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;margin:-8px -4px -8px 0;border-radius:999px;background:#22FF88;color:#06130B;font-size:13px;font-weight:700;text-decoration:none">খুলুন</a></span>
 </span>
 </div>
 </sc-for>
@@ -147,7 +137,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 <div style="display:flex;flex-wrap:wrap;gap:8px">
 <sc-for list="{{memberCards}}" as="m" hint-placeholder-count="4">
 <div style="flex:1 1 150px;min-width:0;position:relative;display:flex">
-<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="{{m.style}}">
+<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" aria-expanded="{{m.expanded}}" style="{{m.style}}">
 <span style="font-size:17px;font-weight:600">{{m.name}}</span>
 <span style="font-size:14px;color:#55605A">{{m.meta1}}</span>
 <span style="font-size:14px;color:#55605A">{{m.meta2}}</span>
@@ -163,7 +153,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 </div>
 </div>
 
-<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:16px">
+<sc-if value="{{memEdit}}" hint-placeholder-val="{{true}}">
+<div id="memPanel" style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:16px">
 <h2 style="margin:0;font-size:18px;font-weight:700">{{sm.name}}-এর তথ্য</h2>
 <div style="display:flex;flex-direction:column;gap:6px">
 <label for="memberName" style="font-size:15px;font-weight:500;color:#55605A">নাম</label>
@@ -220,6 +211,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 <button type="button" onClick="{{removeMember}}" style="min-height:44px;border-radius:14px;border:1.5px solid #C9C3B3;background:transparent;color:#9B2C22;font-size:15px;font-weight:600;cursor:pointer">এই সদস্যকে সরিয়ে দিন</button>
 </sc-if>
 </div>
+</sc-if>
 
 <div style="display:flex;flex-direction:column;gap:10px">
 <h2 style="margin:0;font-size:18px;font-weight:700">ডায়েট ও অ্যালার্জি <span style="font-weight:500;color:#55605A">Diets</span></h2>
@@ -258,28 +250,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 </sc-if>
 
 <sc-if value="{{showBudget}}" hint-placeholder-val="{{false}}">
-<div style="display:flex;flex-direction:column;gap:16px">
-<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:15px;color:#55605A">এই মাসের আনুমানিক বাজার · {{storeName}} · {{sizeText}}</span>
-<span style="font-size:32px;font-weight:700;color:#2E5F1F;line-height:1.2">{{monthTotalText}} <span style="font-size:16px;font-weight:500;color:#55605A">/ {{monthBudgetText}}</span></span>
-<div role="progressbar" aria-label="মাসিক বাজেটের কত অংশ খরচ হচ্ছে" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="height:12px;border-radius:999px;background:#E9E4D6;overflow:hidden"><div style="{{barStyle}}"></div></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:26px;font-weight:700;color:#2E5F1F;line-height:1.2">{{monthTotalText}} <span style="font-size:15px;font-weight:500;color:#55605A">/ {{monthBudgetText}}</span></span>
+<div role="progressbar" aria-label="মাসিক বাজেটের কত অংশ খরচ হচ্ছে" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="height:10px;border-radius:999px;background:#E9E4D6;overflow:hidden"><div style="{{barStyle}}"></div></div>
 <p style="{{budgetStatusStyle}}">{{budgetStatus}}</p>
-<span style="font-size:14px;color:#55605A">সপ্তাহে গড়ে {{weekTotalText}}</span>
-<sc-if value="{{fitNote}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;line-height:1.5;color:#7A4B00;background:#FFF3D6;border-radius:14px;padding:10px 12px">{{fitNote}}</p></sc-if>
-</div>
-
-<div style="display:flex;flex-direction:column;gap:10px">
-<h2 style="margin:0;font-size:18px;font-weight:700">মাসিক বাজেট <span style="font-weight:500;color:#55605A">Monthly budget</span></h2>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FFFFFF;border:1px solid #E3DECF;border-radius:14px;padding:12px 14px">
-<button type="button" onClick="{{budgetDec}}" aria-label="মাসিক বাজেট কমান" style="width:48px;height:48px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;font-size:24px;cursor:pointer;color:#1E2A22">−</button>
-<span style="display:flex;align-items:center;gap:2px;min-width:0"><span aria-hidden="true" style="font-size:28px;font-weight:700;color:#2E5F1F">৳</span><input id="budgetInput" type="number" inputmode="numeric" min="2000" step="500" aria-label="মাসিক বাজেট (টাকা)" value="{{budgetInputVal}}" onInput="{{budgetType}}" onBlur="{{budgetBlur}}" style="box-sizing:border-box;width:128px;min-height:48px;border:1.5px solid #C9C3B3;border-radius:14px;background:#FFFFFF;font-size:26px;font-weight:700;color:#2E5F1F;text-align:center"></span>
-<button type="button" onClick="{{budgetInc}}" aria-label="মাসিক বাজেট বাড়ান" style="width:48px;height:48px;border-radius:14px;border:1.5px solid #3F7D2B;background:#3F7D2B;font-size:24px;cursor:pointer;color:#FFFFFF">+</button>
+<sc-if value="{{fitNote}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;line-height:1.5;color:#7A4B00;background:#FFF3D6;border-radius:14px;padding:8px 12px">{{fitNote}}</p></sc-if>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #EEEADF;padding-top:8px">
+<label for="budgetInput" style="font-size:15px;font-weight:700">মাসিক বাজেট</label>
+<span style="display:flex;align-items:center;gap:6px">
+<button type="button" onClick="{{budgetDec}}" aria-label="মাসিক বাজেট কমান" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #C9C3B3;background:#FFFFFF;font-size:22px;cursor:pointer;color:#1E2A22">−</button>
+<span style="display:flex;align-items:center;gap:2px"><span aria-hidden="true" style="font-size:20px;font-weight:700;color:#2E5F1F">৳</span><input id="budgetInput" type="number" inputmode="numeric" min="2000" step="500" value="{{budgetInputVal}}" onInput="{{budgetType}}" onBlur="{{budgetBlur}}" style="box-sizing:border-box;width:112px;min-height:48px;border:1.5px solid #C9C3B3;border-radius:14px;background:#FFFFFF;font-size:26px;font-weight:700;color:#2E5F1F;text-align:center"></span>
+<button type="button" onClick="{{budgetInc}}" aria-label="মাসিক বাজেট বাড়ান" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #3F7D2B;background:#3F7D2B;font-size:22px;cursor:pointer;color:#FFFFFF">+</button>
+</span>
 </div>
 </div>
 
-<div style="display:flex;flex-direction:column;gap:10px">
-<h2 style="margin:0;font-size:18px;font-weight:700">কোথা থেকে বাজার করবেন? <span style="font-weight:500;color:#55605A">Compare stores</span></h2>
-<div style="display:flex;flex-direction:column;gap:8px">
+<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:14px;overflow:hidden">
+<button type="button" onClick="{{storeToggle}}" aria-expanded="{{storeOpen}}" aria-controls="storeBody" style="width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px;border:none;background:transparent;cursor:pointer;text-align:left;color:#1E2A22;font-family:inherit">
+<span style="font-size:15px;font-weight:700;min-width:0">{{storeNow}}</span>
+<span aria-hidden="true" style="color:#55605A;flex:none">{{storeCaret}}</span>
+</button>
+<sc-if value="{{storeOpen}}" hint-placeholder-val="{{false}}">
+<div id="storeBody" style="display:flex;flex-direction:column;gap:8px;padding:0 14px 14px">
 <sc-for list="{{storeList}}" as="st" hint-placeholder-count="5">
 <button type="button" onClick="{{st.pick}}" aria-pressed="{{st.on}}" style="{{st.style}}">
 <span style="display:flex;flex-direction:column;gap:1px">
@@ -290,60 +283,72 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 </button>
 </sc-for>
 </div>
-<span style="font-size:13px;line-height:1.5;color:#55605A">মাসিক দাম আনুমানিক। দোকান বদলালে লিস্ট ও রেসিপির দামের হিসাব বদলে যাবে।</span>
+</sc-if>
 </div>
 
-<div style="display:flex;flex-direction:column;gap:10px">
-<h2 style="margin:0;font-size:18px;font-weight:700">মাসে কী কিনবেন <span style="font-weight:500;color:#55605A">Monthly shopping</span></h2>
-<span style="font-size:14px;line-height:1.5;color:#3F4A43">সেকশন খুলে বাজেট বা কেজি বদলান। সেকশনের বাজেট দিলে বাকি জিনিসের পরিমাণ নিজে মিলে যায়। {{budgetLeftText}}।</span>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<button type="button" onClick="{{fitAll}}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #3F7D2B;background:#EAF3E2;color:#1E2A22;font-size:15px;font-weight:600;cursor:pointer">মাসিক বাজেটের সাথে মিলিয়ে নিন</button>
-<button type="button" onClick="{{resetAllQty}}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:15px;font-weight:600;cursor:pointer">সব অটো করুন</button>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:700">মাসে কী কিনবেন</h2><span style="font-size:13px;color:#3F4A43">{{budgetLeftText}}</span></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button type="button" onClick="{{fitAll}}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #3F7D2B;background:#EAF3E2;color:#1E2A22;font-size:14px;font-weight:600;cursor:pointer">বাজেটে মিলিয়ে নিন</button>
+<button type="button" onClick="{{resetAllQty}}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:14px;font-weight:600;cursor:pointer">সব অটো</button>
 </div>
-<sc-for list="{{catRows}}" as="c" hint-placeholder-count="4">
-<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:14px;display:flex;flex-direction:column;overflow:hidden">
-<button type="button" onClick="{{c.toggle}}" aria-expanded="{{c.open}}" style="min-height:64px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:none;background:transparent;cursor:pointer;text-align:left;color:#1E2A22;width:100%">
-<span style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%"><span style="font-size:16px;font-weight:700;color:#2E5F1F">{{c.title}}</span><span style="font-size:17px;font-weight:700;white-space:nowrap">{{c.total}} <span style="font-size:13px;font-weight:500;color:#55605A">({{c.pct}})</span> <span aria-hidden="true" style="color:#55605A">{{c.caret}}</span></span></span>
-<span style="display:block;width:100%;height:8px;border-radius:999px;background:#EFEBDF;overflow:hidden"><span style="{{c.barStyle}}"></span></span>
-</button>
-<sc-if value="{{c.open}}" hint-placeholder-val="{{false}}">
-<div style="display:flex;flex-direction:column;gap:10px;padding:0 14px 14px">
-<sc-if value="{{c.editable}}" hint-placeholder-val="{{true}}">
-<div style="display:flex;flex-direction:column;gap:6px;background:#F6F3EA;border-radius:14px;padding:10px 12px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-<label for="{{c.capId}}" style="font-size:15px;font-weight:600">এই সেকশনের বাজেট</label>
-<span style="display:flex;align-items:center;gap:6px;flex:none"><span aria-hidden="true" style="font-size:16px;font-weight:700">৳</span><input id="{{c.capId}}" type="number" inputmode="numeric" min="0" value="{{c.capValue}}" onInput="{{c.setCap}}" style="{{c.capStyle}}"></span>
+<div role="group" aria-label="সেকশন বেছে নিন" style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px">
+<sc-for list="{{catTabs}}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{t.selectTab}}" aria-pressed="{{t.on}}" style="{{t.tabStyle}}"><span style="font-size:14px;font-weight:700;white-space:nowrap">{{t.tabLabel}}</span><span style="font-size:12px;color:#3F4A43;white-space:nowrap">{{t.tabTotal}}</span></button>
+</sc-for>
 </div>
-<span style="{{c.noteStyle}}">{{c.note}}</span>
-<sc-if value="{{c.hasEdits}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{c.autoReset}}" style="align-self:flex-start;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:14px;font-weight:600;cursor:pointer">এই সেকশন অটো করুন</button></sc-if>
+<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{selCatRow.editable}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<label for="{{selCatRow.capId}}" style="font-size:14px;font-weight:600">এই সেকশনের বাজেট</label>
+<span style="display:flex;align-items:center;gap:4px;flex:none"><span aria-hidden="true" style="font-weight:700">৳</span><input id="{{selCatRow.capId}}" type="number" inputmode="numeric" min="0" value="{{selCatRow.capValue}}" onInput="{{selCatRow.setCap}}" style="{{selCatRow.capStyle}}"></span>
 </div>
+<sc-if value="{{selCatRow.noteRow}}" hint-placeholder-val="{{false}}"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="{{selCatRow.noteStyle}}">{{selCatRow.note}}</span>
+<sc-if value="{{selCatRow.hasEdits}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{selCatRow.autoReset}}" style="min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:13px;font-weight:600;cursor:pointer">অটো করুন</button></sc-if></div></sc-if>
 </sc-if>
-<sc-for list="{{c.rows}}" as="r" hint-placeholder-count="4">
-<div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #EEEADF;padding-top:8px">
-<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><span style="font-size:15px;font-weight:600">{{r.name}}</span><span style="font-size:13px;color:#55605A">{{r.priceNote}}</span></div>
+<sc-for list="{{selCatRow.rows}}" as="r" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #EEEADF;padding-top:6px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><span style="font-size:15px;font-weight:600">{{r.name}}</span><span style="font-size:12px;color:#55605A">{{r.priceNote}}</span></div>
 <sc-if value="{{r.editable}}" hint-placeholder-val="{{true}}">
-<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-<button type="button" onClick="{{r.dec}}" aria-label="{{r.decLabel}}" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #C9C3B3;background:#FFFFFF;font-size:22px;cursor:pointer;color:#1E2A22">−</button>
+<div style="display:flex;align-items:center;gap:4px;flex-wrap:nowrap">
+<button type="button" onClick="{{r.dec}}" aria-label="{{r.decLabel}}" style="width:44px;height:44px;flex:none;border-radius:12px;border:1.5px solid #C9C3B3;background:#FFFFFF;font-size:22px;cursor:pointer;color:#1E2A22">−</button>
 <input id="{{r.qId}}" type="number" inputmode="decimal" min="0" step="any" aria-label="{{r.qLabel}}" value="{{r.qVal}}" onInput="{{r.setQ}}" style="{{r.qStyle}}">
-<span style="font-size:14px;color:#3F4A43">{{r.unit}}</span>
-<button type="button" onClick="{{r.inc}}" aria-label="{{r.incLabel}}" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #3F7D2B;background:#3F7D2B;font-size:22px;cursor:pointer;color:#FFFFFF">+</button>
-<span style="display:flex;align-items:center;gap:4px;margin-left:auto"><span aria-hidden="true" style="font-size:15px;font-weight:700">৳</span><input id="{{r.tId}}" type="number" inputmode="numeric" min="0" aria-label="{{r.tLabel}}" value="{{r.tVal}}" onInput="{{r.setT}}" style="{{r.tStyle}}"></span>
+<span style="font-size:13px;color:#3F4A43;flex:none">{{r.unit}}</span>
+<button type="button" onClick="{{r.inc}}" aria-label="{{r.incLabel}}" style="width:44px;height:44px;flex:none;border-radius:12px;border:1.5px solid #3F7D2B;background:#3F7D2B;font-size:22px;cursor:pointer;color:#FFFFFF">+</button>
+<span style="display:flex;align-items:center;gap:3px;margin-left:auto;flex:none"><span aria-hidden="true" style="font-size:14px;font-weight:700">৳</span><input id="{{r.tId}}" type="number" inputmode="numeric" min="0" aria-label="{{r.tLabel}}" value="{{r.tVal}}" onInput="{{r.setT}}" style="{{r.tStyle}}"></span>
 </div>
 </sc-if>
 <sc-if value="{{r.readonly}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:space-between;font-size:14px;color:#3F4A43"><span>{{r.qty}}</span><span>{{r.cost}}</span></div></sc-if>
 </div>
 </sc-for>
-</div>
-</sc-if>
+<sc-for list="{{selCatRow.ownRows}}" as="o" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;gap:8px;border-top:1px solid #EEEADF;padding-top:6px">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">{{o.name}} <span style="font-size:12px;font-weight:600;color:#2E5F1F">নিজের</span></span><span style="font-size:12px;color:#55605A">{{o.qty}}</span></span>
+<span style="display:flex;align-items:center;gap:3px;flex:none"><span aria-hidden="true" style="font-size:14px;font-weight:700">৳</span><input id="{{o.tId}}" type="number" inputmode="numeric" min="0" aria-label="{{o.tLabel}}" value="{{o.tVal}}" onInput="{{o.setT}}" style="{{o.tStyle}}"></span>
+<button type="button" onClick="{{o.remove}}" aria-label="{{o.removeLabel}}" style="width:44px;height:44px;flex:none;border-radius:12px;border:1.5px solid #C9C3B3;background:#FFFFFF;font-size:18px;cursor:pointer;color:#9B2C22">×</button>
 </div>
 </sc-for>
+<sc-if value="{{selCatRow.editable}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{selCatRow.formOpen}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:8px;background:#F6F3EA;border-radius:14px;padding:10px 12px">
+<div style="display:flex;flex-direction:column;gap:4px"><label for="ownName" style="font-size:14px;font-weight:600">প্রোডাক্টের নাম</label><input id="ownName" type="text" value="{{selCatRow.formName}}" onInput="{{selCatRow.onFormName}}" style="box-sizing:border-box;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:16px;font-family:inherit"></div>
+<div style="display:flex;gap:8px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><label for="ownQty" style="font-size:14px;font-weight:600">পরিমাণ</label><input id="ownQty" type="text" placeholder="যেমন: ২ কেজি" value="{{selCatRow.formQty}}" onInput="{{selCatRow.onFormQty}}" style="box-sizing:border-box;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:16px;font-family:inherit"></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><label for="ownPrice" style="font-size:14px;font-weight:600">মাসে খরচ (৳)</label><input id="ownPrice" type="number" inputmode="numeric" min="0" value="{{selCatRow.formPrice}}" onInput="{{selCatRow.onFormPrice}}" style="box-sizing:border-box;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:16px;font-family:inherit"></div>
+</div>
+<p role="alert" style="margin:0;font-size:14px;font-weight:600;color:#9B2C22">{{selCatRow.formErr}}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{selCatRow.saveForm}}" style="min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #3F7D2B;background:#3F7D2B;color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer">যোগ করুন</button><button type="button" onClick="{{selCatRow.cancelForm}}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:15px;font-weight:600;cursor:pointer">বাতিল</button></div>
+</div>
+</sc-if>
+<sc-if value="{{selCatRow.showAdd}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{selCatRow.openForm}}" style="align-self:flex-start;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px dashed #3F7D2B;background:#FFFFFF;color:#2E5F1F;font-size:15px;font-weight:600;cursor:pointer">{{selCatRow.addLabel}}</button></sc-if>
+</sc-if>
+</div>
 </div>
 
 <div style="display:flex;flex-direction:column;gap:10px">
 <button type="button" onClick="{{togglePrices}}" aria-expanded="{{showPrices}}" style="min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px;border-radius:14px;border:1.5px solid #3F7D2B;background:#EAF3E2;color:#1E2A22;font-size:17px;font-weight:700;cursor:pointer;text-align:left"><span>সবজি, মাছ, মাংসের দাম দেখুন ও এডিট করুন</span><span aria-hidden="true">{{pricesCaret}}</span></button>
 <sc-if value="{{showPrices}}" hint-placeholder-val="{{false}}">
 <div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px">
-<span style="font-size:14px;line-height:1.5;color:#55605A">লোকাল বাজারের দাম লিখুন। এখানে বদলালে মাসিক বাজেটের হিসাব, গ্রোসারি লিস্ট ও রেসিপির দাম সব বদলে যাবে। অন্য দোকানে একটু বেশি ধরা হয়।</span>
 <sc-for list="{{priceGroups}}" as="g" hint-placeholder-count="3">
 <div style="display:flex;flex-direction:column;gap:6px">
 <h3 style="margin:0;font-size:16px;font-weight:700;color:#2E5F1F">{{g.title}}</h3>
@@ -359,124 +364,83 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 </div>
 </sc-if>
 </div>
+<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:16px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+<span style="font-size:15px;color:#3F4A43">এই সপ্তাহের বাজার</span>
+<span style="font-size:22px;font-weight:700;color:#2E5F1F">{{weekTotalText}} <span style="font-size:13px;font-weight:500;color:#55605A">/ সপ্তাহ</span></span>
+</div>
 </div>
 </sc-if>
 
-<sc-if value="{{showGrocery}}" hint-placeholder-val="{{false}}">
+
+
+<sc-if value="{{showPlan}}" hint-placeholder-val="{{false}}">
 <div style="display:flex;flex-direction:column;gap:16px">
-<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px">
-<span style="font-size:15px;color:#55605A">এই সপ্তাহের বাজার</span>
-<span style="font-size:32px;font-weight:700;color:#2E5F1F;line-height:1.2">{{weekTotalText}} <span style="font-size:16px;font-weight:500;color:#55605A">/ সপ্তাহ</span></span>
+<sc-if value="{{showWeek}}" hint-placeholder-val="{{true}}">
+<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-<span style="font-size:15px">Shopping at <strong>{{storeName}}</strong></span>
-<button type="button" onClick="{{goBudget}}" style="min-height:44px;padding:0 14px;border:none;background:transparent;color:#2E5F1F;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer">Compare</button>
+<h2 style="margin:0;font-size:16px;font-weight:600;color:#3F4A43">সাপ্তাহিক চার্ট <span style="font-weight:500">Weekly</span></h2>
+<span style="display:flex;gap:6px"><button type="button" onClick="{{toggleCal}}" aria-expanded="{{calOpen}}" style="min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid #3F7D2B;background:#FFFFFF;color:#2E5F1F;font-size:14px;font-weight:600;cursor:pointer">ক্যালেন্ডার</button>
+<button type="button" onClick="{{toggleChart}}" aria-expanded="{{chartOpen}}" style="min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:14px;font-weight:600;cursor:pointer">{{chartToggleText}}</button></span>
 </div>
+<sc-if value="{{calOpen}}" hint-placeholder-val="{{false}}">
+<div style="background:#FAF8F2;border:1px solid #E3DECF;border-radius:14px;padding:4px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<button type="button" onClick="{{calPrev}}" aria-label="আগের মাস" style="min-height:44px;min-width:44px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:20px;cursor:pointer;">‹</button>
+<span style="font-size:16px;font-weight:700">{{calTitle}}</span>
+<button type="button" onClick="{{calNext}}" aria-label="পরের মাস" style="min-height:44px;min-width:44px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:20px;cursor:pointer;">›</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">
+<sc-for list="{{calHead}}" as="h" hint-placeholder-count="7"><span style="text-align:center;font-size:12px;font-weight:600;color:#55605A">{{h.h}}</span></sc-for>
+<sc-for list="{{calCells}}" as="c" hint-placeholder-count="30">
+<sc-if value="{{c.blank}}" hint-placeholder-val="{{false}}"><span></span></sc-if>
+<sc-if value="{{c.real}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{c.pick}}" aria-label="{{c.label}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.text}}</button></sc-if>
+</sc-for>
+</div>
+<span style="font-size:13px;color:#3F4A43">{{calWeekText}}। হলুদ দাগ = সেভ করা সপ্তাহ।</span>
+<button type="button" onClick="{{calToday}}" style="min-height:44px;border-radius:14px;border:1.5px solid #3F7D2B;background:#FFFFFF;color:#2E5F1F;font-size:15px;font-weight:600;cursor:pointer">আজকের সপ্তাহ</button>
+</div>
+</sc-if>
+<sc-if value="{{chartOpen}}" hint-placeholder-val="{{false}}">
+<span style="font-size:12px;line-height:1.5;color:#55605A">কালো দাগ = পরিবারের দিনের লক্ষ্য। দিনে ট্যাপ করে তিন বেলা দেখুন।</span>
+<sc-for list="{{weekRows}}" as="w" hint-placeholder-count="7">
+<button type="button" onClick="{{w.pick}}" aria-label="{{w.label}}" style="display:flex;align-items:center;gap:8px;min-height:44px;width:100%;box-sizing:border-box;border:none;background:transparent;padding:0;cursor:pointer;color:#1E2A22;text-align:left">
+<span style="width:60px;flex:none;display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600;color:#3F4A43">{{w.name}}</span><span style="font-size:12px;color:#55605A">{{w.date}}</span></span>
+<span style="flex:1;min-width:0;position:relative;height:12px;border-radius:999px;background:#EFEBDF;overflow:hidden;display:block"><span style="{{w.fillStyle}}"></span><span style="position:absolute;top:0;bottom:0;left:80%;width:2px;background:#55605A"></span></span>
+<span style="width:62px;flex:none;text-align:right;display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600">{{w.value}}</span><span style="font-size:12px;color:#55605A">{{w.word}}</span></span>
+</button>
+</sc-for>
+</sc-if>
+<sc-if value="{{chartClosed}}" hint-placeholder-val="{{true}}">
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">
+<sc-for list="{{weekRows}}" as="w" hint-placeholder-count="7">
+<button type="button" onClick="{{w.pick}}" aria-label="{{w.label}}" style="min-width:0;min-height:44px;border-radius:14px;border:1.5px solid #D8D2C2;background:#FFFFFF;color:#1E2A22;font-size:14px;font-weight:600;cursor:pointer;padding:2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2">{{w.name}}<span style="font-size:12px;font-weight:500;color:#55605A">{{w.date}}</span></button>
+</sc-for>
+</div>
+</sc-if>
 </div>
 
-<sc-if value="{{fitNote}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;line-height:1.5;color:#7A4B00;background:#FFF3D6;border-radius:14px;padding:10px 12px">{{fitNote}}</p></sc-if>
-
-<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-<h2 style="margin:0;font-size:18px;font-weight:700">মাসের হিসাব</h2>
-<span style="display:flex;align-items:center;gap:4px"><button type="button" onClick="{{prevMonth}}" aria-label="আগের মাস" style="min-height:44px;min-width:44px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:20px;cursor:pointer;">‹</button><span style="font-size:15px;font-weight:700;min-width:96px;text-align:center">{{monthTitle}}</span><button type="button" onClick="{{nextMonth}}" aria-label="পরের মাস" style="min-height:44px;min-width:44px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:20px;cursor:pointer;">›</button></span>
+<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:14px;color:#55605A">আজকের প্ল্যান · {{sizeText}}</span>
+<span style="font-size:20px;font-weight:700;line-height:1.35">{{todayPlanned}} / {{famTarget}} ক্যালোরি</span>
+<div role="progressbar" aria-label="আজকের ক্যালোরি লক্ষ্যের কত অংশ পূরণ হচ্ছে" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{todayPct}}" style="height:10px;border-radius:999px;background:#E9E4D6;overflow:hidden"><div style="{{todayBarStyle}}"></div></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap"><p style="{{todayStatusStyle}}">{{todayStatus}}</p><span style="font-size:15px;font-weight:700;color:#2E5F1F">আজকের খরচ {{todayCostText}}</span></div>
 </div>
-<span style="font-size:13px;line-height:1.5;color:#55605A">সপ্তাহে ট্যাপ করে সেই সপ্তাহ খুলুন, বাজার সেভ করুন। পরে আবার খুলে দেখতে বা আপডেট করতে পারবেন।</span>
-<div style="display:flex;flex-direction:column;gap:6px">
-<sc-for list="{{monthRows}}" as="w" hint-placeholder-count="4">
-<button type="button" onClick="{{w.pick}}" aria-pressed="{{w.on}}" aria-label="{{w.aria}}" style="{{w.rowStyle}}">
-<span style="display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:15px;font-weight:600">{{w.label}}</span><span style="font-size:13px;color:#55605A">{{w.sub}}</span></span>
-<span style="font-size:17px;font-weight:700;flex:none">{{w.amount}}</span>
+
+<div style="background:#FFF4DB;border:1px solid #E3DECF;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:18px;font-weight:700;color:#5A3A00">আজকের খাবার</h2>
+<sc-for list="{{todayMeals}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.pick}}" aria-label="{{t.label}}" style="min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:none;border-radius:14px;background:#FFFFFF;padding:8px 12px;cursor:pointer;font-family:inherit">
+<span style="font-size:14px;color:#55605A;flex:none">{{t.slot}}</span>
+<span style="font-size:16px;font-weight:600;flex:1;min-width:0">{{t.name}}</span>
 </button>
 </sc-for>
 </div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #E3DECF;padding-top:10px">
-<span style="font-size:15px;font-weight:600">{{monthSumLabel}}</span>
-<span style="font-size:20px;font-weight:700;color:#2E5F1F">{{monthSumText}}</span>
-</div>
-<span style="font-size:14px;color:#55605A">মাসিক বাজেট {{monthBudgetText}} · {{savedCountText}}</span>
-<div style="background:#FAF8F2;border:1px solid #E3DECF;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px">
-<span style="font-size:16px;font-weight:700">{{logHeading}}</span>
-<sc-if value="{{noLog}}" hint-placeholder-val="{{true}}"><span style="font-size:14px;color:#55605A">এই সপ্তাহ এখনও সেভ হয়নি।</span></sc-if>
-<sc-if value="{{hasLog}}" hint-placeholder-val="{{false}}">
-<span style="font-size:14px;font-weight:600;color:#2E5F1F">{{logLine}}</span>
-<span style="font-size:13px;color:#55605A">সেভ করা তালিকা:</span>
-<sc-for list="{{savedItems}}" as="i" hint-placeholder-count="5">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #EEEADF;padding-top:6px">
-<span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:15px;font-weight:600">{{i.name}}</span><span style="font-size:13px;color:#55605A">{{i.qty}} · {{i.price}}</span></span>
-<span style="{{i.markStyle}}">{{i.mark}}</span>
-</div>
-</sc-for>
-</sc-if>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<button type="button" onClick="{{saveWeek}}" style="{{saveStyle}}">{{saveText}}</button>
-<sc-if value="{{hasLog}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{removeLog}}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#9B2C22;font-size:15px;font-weight:600;cursor:pointer">সেভ মুছুন</button></sc-if>
-</div>
-</div>
-</div>
 
-<div style="display:flex;flex-direction:column;gap:10px">
-<button type="button" onClick="{{toggleAddItem}}" aria-expanded="{{showAddItem}}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;width:100%;box-sizing:border-box;padding:0 16px;border-radius:14px;border:1.5px solid #3F7D2B;background:#EAF3E2;color:#2E5F1F;font-size:16px;font-weight:700;cursor:pointer;text-align:left"><span>+ নিজের আইটেম যোগ করুন</span><span aria-hidden="true">{{addItemCaret}}</span></button>
-<sc-if value="{{showAddItem}}" hint-placeholder-val="{{false}}">
-<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;flex-direction:column;gap:6px">
-<label for="itemName" style="font-size:15px;font-weight:500;color:#55605A">আইটেমের নাম</label>
-<input id="itemName" type="text" value="{{draft.name}}" onInput="{{setDraftName}}" style="box-sizing:border-box;width:100%;min-height:44px;padding:0 14px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:17px">
+<button type="button" onClick="{{regen}}" style="min-height:48px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:16px;font-weight:600;cursor:pointer">নতুন করে সাজান · Regenerate</button>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+<h2 style="margin:0;font-size:20px;font-weight:700">রেসিপি <span style="font-weight:500;color:#55605A">Recipes</span></h2>
+<div role="status"><sc-if value="{{recNote}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;font-weight:600;color:#2E5F1F;background:#EAF3E2;border-radius:12px;padding:8px 12px">✓ {{recNote}}</p></sc-if></div>
 </div>
-<div style="display:flex;gap:10px">
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
-<label for="itemQty" style="font-size:15px;font-weight:500;color:#55605A">পরিমাণ</label>
-<input id="itemQty" type="text" value="{{draft.qty}}" onInput="{{setDraftQty}}" style="box-sizing:border-box;width:100%;min-height:44px;padding:0 14px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:17px">
-</div>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
-<label for="itemPrice" style="font-size:15px;font-weight:500;color:#55605A">দাম (৳)</label>
-<input id="itemPrice" type="number" min="0" value="{{draft.price}}" onInput="{{setDraftPrice}}" style="box-sizing:border-box;width:100%;min-height:44px;padding:0 14px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:17px">
-</div>
-</div>
-<p style="margin:0;font-size:15px;font-weight:600;color:#9B2C22">{{draftError}}</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<button type="button" onClick="{{addExtra}}" style="min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #3F7D2B;background:#3F7D2B;color:#FFFFFF;font-size:16px;font-weight:600;cursor:pointer">লিস্টে যোগ করুন</button>
-<button type="button" onClick="{{cancelAdd}}" style="min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:16px;font-weight:600;cursor:pointer">বাতিল</button>
-</div>
-</div>
-</sc-if>
-</div>
-
-<sc-if value="{{hasExtras}}" hint-placeholder-val="{{false}}">
-<div style="display:flex;flex-direction:column">
-<h2 style="margin:0 0 4px;font-size:17px;font-weight:700;color:#2E5F1F">আমার যোগ করা আইটেম · My items</h2>
-<sc-for list="{{extraRows}}" as="x" hint-placeholder-count="2">
-<div style="display:flex;align-items:center;gap:6px;border-top:1px solid #EEEADF">
-<button type="button" onClick="{{x.toggle}}" aria-pressed="{{x.done}}" aria-label="{{x.label}}" style="flex:none;width:44px;height:44px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><span style="{{x.boxStyle}}">{{x.mark}}</span></button>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;padding:8px 0">
-<span style="{{x.nameStyle}}">{{x.name}}</span>
-<span style="font-size:13px;color:#55605A">{{x.qty}}</span>
-</div>
-<span style="font-size:16px;font-weight:600">{{x.cost}}</span>
-<button type="button" onClick="{{x.remove}}" aria-label="{{x.removeLabel}}" style="flex:none;width:44px;height:44px;border:none;background:transparent;color:#9B2C22;font-size:22px;cursor:pointer">×</button>
-</div>
-</sc-for>
-</div>
-</sc-if>
-
-<sc-for list="{{groceryGroups}}" as="grp" hint-placeholder-count="4">
-<div style="display:flex;flex-direction:column">
-<h2 style="margin:0 0 4px;font-size:17px;font-weight:700;color:#2E5F1F">{{grp.title}}</h2>
-<sc-for list="{{grp.items}}" as="it" hint-placeholder-count="4">
-<div style="display:flex;align-items:center;gap:6px;border-top:1px solid #EEEADF">
-<button type="button" onClick="{{it.toggle}}" aria-pressed="{{it.done}}" aria-label="{{it.label}}" style="flex:none;width:44px;height:44px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><span style="{{it.boxStyle}}">{{it.mark}}</span></button>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;padding:8px 0">
-<span style="{{it.nameStyle}}">{{it.name}}</span>
-<span style="font-size:13px;color:#55605A">{{it.qty}} · {{it.used}}</span>
-</div>
-<span style="font-size:16px;font-weight:600;padding-right:4px">{{it.cost}}</span>
-</div>
-</sc-for>
-</div>
-</sc-for>
-</div>
-</sc-if>
-
-<sc-if value="{{showRecipes}}" hint-placeholder-val="{{false}}">
 <div style="display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;flex-direction:column;gap:10px">
 <button type="button" onClick="{{toggleRecipeForm}}" aria-expanded="{{recOpen}}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;width:100%;box-sizing:border-box;padding:0 16px;border-radius:14px;border:1.5px solid #3F7D2B;background:#EAF3E2;color:#2E5F1F;font-size:16px;font-weight:700;cursor:pointer;text-align:left"><span>{{recButtonText}}</span><span aria-hidden="true">{{recCaret}}</span></button>
@@ -540,14 +504,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 </sc-if>
 
 <p style="margin:0;font-size:15px;line-height:1.55;color:#55605A">ক্যালোরি প্রতি জনের। দাম {{sizeText}}-এর জন্য, {{storeName}}-এর আনুমানিক হিসাবে।</p>
-<div role="group" aria-label="রেসিপি ফিল্টার" style="display:flex;gap:8px;flex-wrap:wrap">
-<sc-for list="{{recFilters}}" as="f" hint-placeholder-count="4">
-<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button>
-</sc-for>
-</div>
 <sc-for list="{{recipeGroups}}" as="rg" hint-placeholder-count="3">
 <div style="display:flex;flex-direction:column;gap:8px">
-<h2 style="margin:0;font-size:17px;font-weight:700;color:#2E5F1F">{{rg.title}}</h2>
+<button type="button" onClick="{{rg.toggle}}" aria-expanded="{{rg.open}}" aria-controls="{{rg.bodyId}}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;width:100%;box-sizing:border-box;padding:0 16px;border-radius:14px;border:1.5px solid #3F7D2B;background:#EAF3E2;color:#2E5F1F;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;text-align:left"><span>{{rg.title}} <span style="font-weight:500;color:#55605A">· {{rg.count}}</span></span><span aria-hidden="true">{{rg.caret}}</span></button>
+<sc-if value="{{rg.open}}" hint-placeholder-val="{{false}}">
+<div id="{{rg.bodyId}}" style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{rg.items}}" as="r" hint-placeholder-count="4">
 <div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
 <sc-if value="{{r.hasThumb}}" hint-placeholder-val="{{false}}"><img class="thumb" src="{{r.thumb}}" alt=""></sc-if>
@@ -557,78 +518,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,[role=dialog]:focu
 <span style="font-size:13px;color:#55605A">{{r.time}}</span>
 <span style="font-size:13px;font-weight:600;color:#2E5F1F">প্লেট দেখুন ›</span>
 </button>
-<button type="button" onClick="{{r.toggle}}" aria-pressed="{{r.saved}}" style="{{r.style}}">{{r.label}}</button>
-</div>
-</sc-for>
+<button type="button" onClick="{{r.toggle}}" aria-pressed="{{r.saved}}" aria-label="{{r.saveLabel}}" style="{{r.style}}">{{r.label}}</button>
 </div>
 </sc-for>
 </div>
 </sc-if>
-
-<sc-if value="{{showPlan}}" hint-placeholder-val="{{false}}">
-<div style="display:flex;flex-direction:column;gap:16px">
-<sc-if value="{{showWeek}}" hint-placeholder-val="{{true}}">
-<div style="background:#FFF4DB;border:1px solid #E3DECF;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
-<h2 style="margin:0;font-size:18px;font-weight:700;color:#5A3A00">আজকের খাবার</h2>
-<sc-for list="{{todayMeals}}" as="t" hint-placeholder-count="3">
-<button type="button" onClick="{{t.pick}}" aria-label="{{t.label}}" style="min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:none;border-radius:14px;background:#FFFFFF;padding:8px 12px;cursor:pointer;font-family:inherit">
-<span style="font-size:14px;color:#55605A;flex:none">{{t.slot}}</span>
-<span style="font-size:16px;font-weight:600;flex:1;min-width:0">{{t.name}}</span>
-</button>
+</div>
 </sc-for>
 </div>
-<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:15px;color:#55605A">পরিবার · {{sizeText}} · দিনে গড়ে</span>
-<span style="font-size:20px;font-weight:700;line-height:1.35">প্ল্যানে {{avgPlanned}} / প্রয়োজন {{famTarget}} ক্যালোরি</span>
-<div role="progressbar" aria-label="পরিবারের দৈনিক ক্যালোরি লক্ষ্যের কত অংশ পূরণ হচ্ছে" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{avgPct}}" style="height:12px;border-radius:999px;background:#E9E4D6;overflow:hidden"><div style="{{avgBarStyle}}"></div></div>
-<p style="{{avgStatusStyle}}">{{avgStatus}}</p>
-<span style="font-size:13px;color:#55605A">প্রতি জনের একই পরিমাণ ধরে হিসাব।</span>
-</div>
-
-<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-<h2 style="margin:0;font-size:16px;font-weight:600;color:#3F4A43">সাপ্তাহিক চার্ট <span style="font-weight:500">Weekly</span></h2>
-<span style="display:flex;gap:6px"><button type="button" onClick="{{toggleCal}}" aria-expanded="{{calOpen}}" style="min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid #3F7D2B;background:#FFFFFF;color:#2E5F1F;font-size:14px;font-weight:600;cursor:pointer">ক্যালেন্ডার</button>
-<button type="button" onClick="{{toggleChart}}" aria-expanded="{{chartOpen}}" style="min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:14px;font-weight:600;cursor:pointer">{{chartToggleText}}</button></span>
-</div>
-<sc-if value="{{calOpen}}" hint-placeholder-val="{{false}}">
-<div style="background:#FAF8F2;border:1px solid #E3DECF;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-<button type="button" onClick="{{calPrev}}" aria-label="আগের মাস" style="min-height:44px;min-width:44px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:20px;cursor:pointer;">‹</button>
-<span style="font-size:16px;font-weight:700">{{calTitle}}</span>
-<button type="button" onClick="{{calNext}}" aria-label="পরের মাস" style="min-height:44px;min-width:44px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:20px;cursor:pointer;">›</button>
-</div>
-<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
-<sc-for list="{{calHead}}" as="h" hint-placeholder-count="7"><span style="text-align:center;font-size:12px;font-weight:600;color:#55605A">{{h.h}}</span></sc-for>
-<sc-for list="{{calCells}}" as="c" hint-placeholder-count="30">
-<sc-if value="{{c.blank}}" hint-placeholder-val="{{false}}"><span></span></sc-if>
-<sc-if value="{{c.real}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{c.pick}}" aria-label="{{c.label}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.text}}</button></sc-if>
-</sc-for>
-</div>
-<span style="font-size:13px;color:#3F4A43">{{calWeekText}}। হলুদ দাগ = সেভ করা সপ্তাহ।</span>
-<button type="button" onClick="{{calToday}}" style="min-height:44px;border-radius:14px;border:1.5px solid #3F7D2B;background:#FFFFFF;color:#2E5F1F;font-size:15px;font-weight:600;cursor:pointer">আজকের সপ্তাহ</button>
-</div>
-</sc-if>
-<sc-if value="{{chartOpen}}" hint-placeholder-val="{{false}}">
-<span style="font-size:12px;line-height:1.5;color:#55605A">কালো দাগ = পরিবারের দিনের লক্ষ্য। দিনে ট্যাপ করে তিন বেলা দেখুন।</span>
-<sc-for list="{{weekRows}}" as="w" hint-placeholder-count="7">
-<button type="button" onClick="{{w.pick}}" aria-label="{{w.label}}" style="display:flex;align-items:center;gap:8px;min-height:44px;width:100%;box-sizing:border-box;border:none;background:transparent;padding:0;cursor:pointer;color:#1E2A22;text-align:left">
-<span style="width:60px;flex:none;display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600;color:#3F4A43">{{w.name}}</span><span style="font-size:12px;color:#55605A">{{w.date}}</span></span>
-<span style="flex:1;min-width:0;position:relative;height:12px;border-radius:999px;background:#EFEBDF;overflow:hidden;display:block"><span style="{{w.fillStyle}}"></span><span style="position:absolute;top:0;bottom:0;left:80%;width:2px;background:#55605A"></span></span>
-<span style="width:62px;flex:none;text-align:right;display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600">{{w.value}}</span><span style="font-size:12px;color:#55605A">{{w.word}}</span></span>
-</button>
-</sc-for>
-</sc-if>
-<sc-if value="{{chartClosed}}" hint-placeholder-val="{{true}}">
-<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
-<sc-for list="{{weekRows}}" as="w" hint-placeholder-count="7">
-<button type="button" onClick="{{w.pick}}" aria-label="{{w.label}}" style="min-width:0;min-height:44px;border-radius:14px;border:1.5px solid #D8D2C2;background:#FFFFFF;color:#1E2A22;font-size:14px;font-weight:600;cursor:pointer;padding:2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2">{{w.name}}<span style="font-size:12px;font-weight:500;color:#55605A">{{w.date}}</span></button>
-</sc-for>
-</div>
-</sc-if>
-</div>
-
-<button type="button" onClick="{{regen}}" style="min-height:48px;border-radius:14px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:16px;font-weight:600;cursor:pointer">নতুন করে সাজান · Regenerate</button>
 </sc-if>
 
 <sc-if value="{{showDay}}" hint-placeholder-val="{{false}}">
@@ -1231,7 +1128,7 @@ class Component extends DCLogic {
     this.state = {
       screen: 'welcome', tab: 'family', store: 'local', budget: 18000,
       hub: HUB_INIT, hubData: HUB_DATA0,
-      priceOv: {}, qtyOv: {}, catCap: {}, catOpen: { veg: true }, budgetDraft: null, showPrices: false, weekStart: dkey(satOf(new Date())), weekLog: {}, weekChecked: {}, viewMonth: '', calOpen: false, calMonth: '', remind: false, remindSlot: null, memPopup: null, dishPhotos: {}, chartOpen: false,
+      priceOv: {}, qtyOv: {}, catCap: {}, catOpen: { veg: true }, catSel: 'veg', ownForm: null, recSecOpen: {}, recNote: '', storeOpen: false, weekOpen: false, memEdit: false, budgetDraft: null, showPrices: false, weekStart: dkey(satOf(new Date())), weekLog: {}, weekChecked: {}, viewMonth: '', calOpen: false, calMonth: '', remind: false, remindSlot: null, memPopup: null, dishPhotos: {}, chartOpen: false,
       members: members, selMember: 1, nextId: 5,
       recPopup: null, addSlot: 1, addDay: 0,
       excl: {}, seed: 0, plan: [], sel: 1, saved: {}, checked: {}, planView: 'week', popup: false,
@@ -1246,6 +1143,7 @@ class Component extends DCLogic {
     this.state.cloudMsg = '';
     this.state.saveWarn = false;
     this.state.confirmReset = false;
+    this.bindFlush();
     const saved = lsRead();
     if (saved && saved.d && Array.isArray(saved.d.members) && saved.d.members.length > 0) {
       PERSIST.forEach((k) => { if (saved.d[k] !== undefined) this.state[k] = saved.d[k]; });
@@ -1282,6 +1180,13 @@ class Component extends DCLogic {
     let next = wc[key];
     if (!next && s.weekLog[key]) { next = {}; (s.weekLog[key].items || []).forEach((i) => { if (i.done) next[i.id] = true; }); }
     this.setState({ weekChecked: wc, weekStart: key, checked: next || {}, viewMonth: key.slice(0, 7) });
+  }
+
+  bindFlush() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    const flush = () => { if (this.__saveTimer) { clearTimeout(this.__saveTimer); this.__saveTimer = 0; try { this.saveNow(); } catch (e) { /* ignore */ } } };
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
   }
 
   queueSave() {
@@ -1389,6 +1294,17 @@ class Component extends DCLogic {
     return ING[id].p;
   }
 
+  saveToToday(r) {
+    const si = Math.max(0, SLOTS.findIndex((x) => x[0] === r.t));
+    const idx = ((new Date().getDay() + 1) % 7) * 3 + si;
+    if (this.state.plan[idx] === r.id) return;
+    const plan = this.state.plan.slice();
+    plan[idx] = r.id;
+    const sv = Object.assign({}, this.state.saved);
+    sv[r.id] = true;
+    this.setState({ plan: plan, saved: sv, recNote: 'আজকের ' + SLOT_NAME[r.t] + ' বদলে হলো: ' + r.n });
+  }
+
   rcost(r, size, mult) {
     if (r.custom) return r.cost * (size / 4);
     let c = 0;
@@ -1483,6 +1399,7 @@ class Component extends DCLogic {
       const mc = (it) => this.itemCost(it, mult) * 30 / 7;
       const its = out.filter((it) => it.ing.c === c[0]);
       let ovCost = 0; let autoCost = 0;
+      s.extras.forEach((x) => { if (x.cat === c[0]) ovCost += (x.mprice !== undefined ? x.mprice : x.price * 30 / 7); });
       its.forEach((it) => { if (it.ed) ovCost += mc(it); else autoCost += mc(it); });
       const f = autoCost > 0 ? Math.max(0, (cap - ovCost) / autoCost) : 0;
       its.forEach((it) => {
@@ -1636,6 +1553,13 @@ class Component extends DCLogic {
       return { slot: sl[1], name: r.n, label: 'আজ ' + sl[1] + ': ' + r.n + '। প্লেট দেখুন', pick: () => this.setState({ planView: 'day', sel: tdi * 3 + si, popup: true }) };
     });
 
+    const tdiNow = (new Date().getDay() + 1) % 7;
+    let todayK = 0;
+    let todayC = 0;
+    for (let si = 0; si < 3; si++) { const tr = this.R(s.plan[tdiNow * 3 + si]); todayK += tr.k * n; todayC += this.rcost(tr, n, mult); }
+    const todayGap = this.gap(todayK, famNeed);
+    const todayPct = Math.min(100, Math.round((todayK / famNeed) * 100));
+
     const selR = this.R(s.plan[s.sel]);
     const pr = s.recPopup ? this.R(s.recPopup) : selR;
     const recMode = !!s.recPopup;
@@ -1703,8 +1627,9 @@ class Component extends DCLogic {
     s.extras.forEach((x) => { if (s.checked[x.id]) { doneCount++; spent += Number(x.price) || 0; } });
     const remain = Math.max(0, weekTotal - spent);
 
+    const todaySlotOf = (r) => tdiNow * 3 + Math.max(0, SLOTS.findIndex((x) => x[0] === r.t));
     const recipeItem = (r) => {
-      const sv = !!s.saved[r.id];
+      const sv = s.plan[todaySlotOf(r)] === r.id;
       return {
         name: r.n,
         hasThumb: !!DISH_IMG[r.id], thumb: DISH_IMG[r.id] || '',
@@ -1714,9 +1639,10 @@ class Component extends DCLogic {
         saved: sv,
         open: () => this.openRecipe(r.id),
         openLabel: r.n + ': প্লেট ও বানানোর ধারণা দেখুন',
-        label: sv ? 'সেভ করা' : 'সেভ করুন',
+        label: sv ? 'আজকের প্ল্যানে ✓' : 'সেভ করুন',
+        saveLabel: (sv ? 'আজকের ' + SLOT_NAME[r.t] + ' হিসেবে সেভ করা আছে: ' : 'আজকের ' + SLOT_NAME[r.t] + ' হিসেবে সেভ করুন: ') + r.n,
         style: PILL_BASE + (sv ? 'border:1.5px solid #3F7D2B;background:#EAF3E2;color:#2E5F1F;' : 'border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;') + 'font-size:14px;padding:0 12px;flex:none;',
-        toggle: () => { const m2 = Object.assign({}, this.state.saved); m2[r.id] = !m2[r.id]; this.setState({ saved: m2 }); }
+        toggle: () => this.saveToToday(r)
       };
     };
     const recFilters = [['all', 'সব'], ['b', 'নাস্তা'], ['l', 'দুপুর'], ['d', 'রাত']].map((f) => ({
@@ -1725,10 +1651,14 @@ class Component extends DCLogic {
       style: ((s.recFilter || 'all') === f[0] ? PILL_ON : PILL_OFF) + 'font-size:14px;padding:0 14px;',
       pick: () => this.setState({ recFilter: f[0] })
     }));
-    const recipeGroups = ['b', 'l', 'd'].filter((t) => (s.recFilter || 'all') === 'all' || s.recFilter === t).map((t) => ({
-      title: TYPE_TITLE[t],
-      items: RECIPES.filter((r) => r.t === t && this.allowed(r, s.excl)).map(recipeItem)
-    }));
+    const recipeGroups = ['b', 'l', 'd'].map((t) => {
+      const items = RECIPES.filter((r) => r.t === t && this.allowed(r, s.excl)).map(recipeItem);
+      const open = !!(s.recSecOpen || {})[t];
+      return {
+        title: TYPE_TITLE[t], count: bn(items.length) + 'টি', items: items, open: open, caret: open ? '▴' : '▾', bodyId: 'recSec_' + t,
+        toggle: () => { const o = Object.assign({}, this.state.recSecOpen || {}); o[t] = !o[t]; this.setState({ recSecOpen: o }); }
+      };
+    });
     const myRecipeRows = s.myRecipes.map((r) => ({
       name: r.n,
       slot: SLOT_NAME[r.t],
@@ -1758,11 +1688,11 @@ class Component extends DCLogic {
       { label: 'খরচ (৪ জন)', value: money(rf.cost), dec: () => this.setForm({ cost: Math.max(10, rf.cost - 10) }), inc: () => this.setForm({ cost: Math.min(3000, rf.cost + 10) }), decLabel: 'খরচ কমান', incLabel: 'খরচ বাড়ান' }
     ];
 
-    const tabDefs = [['family', 'ফ্যামিলি', sizeText], ['budget', 'বাজেট', 'Budget'], ['grocery', 'লিস্ট', 'Grocery'], ['recipes', 'রেসিপি', 'Recipes'], ['plan', 'প্ল্যান', 'Plan']];
+    const tabDefs = [['family', 'ফ্যামিলি', sizeText], ['budget', 'বাজেট', 'Budget'], ['plan', 'প্ল্যান', 'Plan']];
     const tabs = tabDefs.map((t) => ({
       bn: t[1], en: t[2], on: s.tab === t[0],
       style: TAB_BASE + 'color:' + (s.tab === t[0] ? '#2E5F1F' : '#55605A') + ';border-top:3px solid ' + (s.tab === t[0] ? '#3F7D2B' : 'transparent') + ';',
-      pick: () => this.setState({ tab: t[0], popup: false, recPopup: null })
+      pick: () => this.setState({ tab: t[0], popup: false, recPopup: null, recNote: '' })
     }));
 
     const steppers = [
@@ -1783,7 +1713,8 @@ class Component extends DCLogic {
       target: num(this.calcTarget(m)),
       on: m.id === s.selMember,
       style: (m.id === s.selMember ? MEM_ON : MEM_OFF) + 'padding-right:70px;',
-      pick: () => this.setState({ selMember: m.id }),
+      expanded: m.id === s.selMember && s.memEdit,
+      pick: () => this.setState({ selMember: m.id, memEdit: !(m.id === this.state.selMember && this.state.memEdit) }),
       hasPhoto: !!m.photo, noPhoto: !m.photo, photo: m.photo || '',
       initial: (m.name || '?').trim().charAt(0) || '?',
       avLabel: m.name + '-এর ছবি ' + (m.photo ? 'দেখুন' : 'যোগ করুন'),
@@ -1828,7 +1759,7 @@ class Component extends DCLogic {
     let sd0 = new Date(vmY, vmM, 1);
     sd0 = addDays(sd0, (6 - sd0.getDay() + 7) % 7);
     while (sd0.getMonth() === vmM) { sats.push(sd0); sd0 = addDays(sd0, 7); }
-    const rowBase = 'display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:14px;padding:8px 12px;box-sizing:border-box;width:100%;min-height:52px;text-align:left;cursor:pointer;color:#1E2A22;font-family:inherit;';
+    const rowBase = 'display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:12px;padding:4px 12px;box-sizing:border-box;width:100%;min-height:46px;text-align:left;cursor:pointer;color:#1E2A22;font-family:inherit;';
     const rowsRaw = sats.map((sd, i) => {
       const key = dkey(sd);
       const log = s.weekLog[key];
@@ -1837,7 +1768,7 @@ class Component extends DCLogic {
       const range = dshort(sd) + ' – ' + dshort(addDays(sd, 6));
       const sub = log ? ('সেভ হয়েছে · কেনা ' + money(log.spent)) : (isCur ? 'খোলা আছে · আনুমানিক' : 'আনুমানিক');
       const style = rowBase + (isCur ? 'background:#FFFFFF;border:2px solid #3F7D2B;' : (log ? 'background:#EAF3E2;border:1px solid #CFE2C2;' : 'background:#FAF8F2;border:1px dashed #C9C3B3;'));
-      return { label: 'সপ্তাহ ' + bn(i + 1) + ' · ' + range, sub: sub, amountNum: amountNum, amount: money(amountNum), rowStyle: style, on: isCur, pick: () => this.selectWeek(key), aria: 'সপ্তাহ ' + bn(i + 1) + ', ' + range + (log ? ', সেভ করা' : ', সেভ করা নেই') };
+      return { label: 'সপ্তাহ ' + bn(i + 1) + ' · ' + range, sub: sub, amountNum: amountNum, amount: money(amountNum), rowStyle: style, on: isCur, pick: () => { this.selectWeek(key); this.setState({ weekOpen: false }); }, aria: 'সপ্তাহ ' + bn(i + 1) + ', ' + range + (log ? ', সেভ করা' : ', সেভ করা নেই') };
     });
     let monthSum = 0;
     let savedCount = 0;
@@ -1895,7 +1826,7 @@ class Component extends DCLogic {
     const ORD = Object.keys(ING);
     const catRaw = CATS.map((c) => {
       const its = adj.filter((it) => it.ing.c === c[0]);
-      if (!its.length) return null;
+      if (!its.length && c[0] === 'mine') return null;
       its.sort((x, y) => ORD.indexOf(x.id) - ORD.indexOf(y.id));
       const fixedCat = c[0] === 'mine';
       let sum = 0;
@@ -1925,35 +1856,71 @@ class Component extends DCLogic {
           dec: () => bump(-1), inc: () => bump(1)
         };
       });
-      return { id: c[0], title: c[1], sum: sum, rows: rows, fixedCat: fixedCat };
+      const own = fixedCat ? [] : s.extras.filter((x) => x.cat === c[0]);
+      let xsum = 0;
+      const ownRows = own.map((x) => {
+        const m = x.mprice !== undefined ? x.mprice : x.price * 30 / 7;
+        xsum += m;
+        return {
+          name: x.name, qty: x.qty || 'পরিমাণ লেখা নেই', tId: 'ot_' + x.id, tLabel: x.name + ' মাসে কত টাকা', tVal: String(Math.round(m)),
+          tStyle: 'box-sizing:border-box;width:92px;min-height:44px;padding:0 8px;border-radius:10px;font-size:16px;font-weight:600;text-align:right;color:#1E2A22;background:#FFFFFF;border:1.5px solid #C9C3B3',
+          setT: (e) => { const v = Math.max(0, Math.round(Number(e.target.value) || 0)); this.setState({ extras: this.state.extras.map((y) => (y.id === x.id ? Object.assign({}, y, { mprice: v, price: Math.round(v * 7 / 30) }) : y)) }); },
+          removeLabel: x.name + ' মুছে ফেলুন',
+          remove: () => this.setState({ extras: this.state.extras.filter((y) => y.id !== x.id) })
+        };
+      });
+      return { id: c[0], title: c[1], sum: sum, xsum: xsum, rows: rows, ownRows: ownRows, fixedCat: fixedCat };
     }).filter(Boolean);
     let catSum = 0;
     catRaw.forEach((c) => { catSum += c.sum; });
+    let allTotal = 0;
+    catRaw.forEach((c) => { allTotal += c.sum + c.xsum; });
+    const selCat = (catRaw.find((c) => c.id === s.catSel) || catRaw[0] || { id: '' }).id;
     const catRows = catRaw.map((c) => {
       const capRaw = s.catCap[c.id];
       const capNum = parseFloat(capRaw);
       const hasCap = capRaw !== undefined && capRaw !== '' && isFinite(capNum) && capNum >= 0;
       const ids = Object.keys(ING).filter((k) => ING[k].c === c.id);
       const hasEdits = hasCap || ids.some((k) => s.qtyOv[k]);
-      const over = hasCap && c.sum > capNum + 1;
-      const note = !hasCap ? 'বাজেট না দিলে প্ল্যান অনুযায়ী অটো হিসাব হয়।' : (over ? 'বাজেটের চেয়ে ' + money(c.sum - capNum) + ' বেশি। কেজি কমান বা বাজেট বাড়ান।' : (c.sum < capNum - 1 ? money(capNum - c.sum) + ' বাকি আছে। জিনিসের পরিমাণ বাড়াতে পারেন।' : 'বাজেটের সাথে মিলে গেছে।'));
-      const open = !!s.catOpen[c.id];
-      const pctN = Math.round(c.sum * 100 / (catSum || 1));
+      const tot = c.sum + c.xsum;
+      const over = hasCap && tot > capNum + 1;
+      const note = !hasCap ? '' : (over ? money(tot - capNum) + ' বেশি। কেজি কমান বা বাজেট বাড়ান।' : (tot < capNum - 1 ? money(capNum - tot) + ' বাকি। পরিমাণ বাড়াতে পারেন।' : 'বাজেটের সাথে মিলেছে।'));
+      const on = c.id === selCat;
+      const pctN = Math.round(tot * 100 / (allTotal || 1));
+      const f = s.ownForm;
+      const formOpen = !!f && f.cat === c.id;
+      const setF = (p) => this.setState({ ownForm: Object.assign({}, this.state.ownForm, p) });
       return {
-        title: c.title, total: money(c.sum), pct: bn(pctN) + '%', caret: open ? '▲' : '▼', open: open, editable: !c.fixedCat,
+        id: c.id, tabLabel: c.title.split(' · ')[0], tabTotal: money(tot), on: on,
+        tabStyle: 'flex:1 0 auto;min-width:76px;min-height:52px;padding:6px 10px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;color:#1E2A22;background:' + (on ? '#EAF3E2' : '#FFFFFF') + ';border:' + (on ? '2px solid #3F7D2B' : '1.5px solid #C9C3B3'),
+        selectTab: () => this.setState({ catSel: c.id, ownForm: null }),
+        title: c.title, total: money(tot), pct: bn(pctN) + '%', editable: !c.fixedCat,
         barStyle: 'display:block;height:100%;border-radius:999px;background:#3F7D2B;width:' + pctN + '%',
-        toggle: () => { const o = Object.assign({}, this.state.catOpen); o[c.id] = !o[c.id]; this.setState({ catOpen: o }); },
-        capId: 'cap_' + c.id, capValue: hasCap ? String(capRaw) : String(Math.round(c.sum)),
+        capId: 'cap_' + c.id, capValue: hasCap ? String(capRaw) : String(Math.round(tot)),
         capStyle: 'box-sizing:border-box;width:104px;min-height:44px;padding:0 10px;border-radius:10px;font-size:17px;font-weight:700;text-align:right;color:#1E2A22;background:#FFFFFF;border:' + (hasCap ? '2px solid #3F7D2B' : '1.5px solid #C9C3B3'),
         setCap: (e) => { const o = Object.assign({}, this.state.catCap); o[c.id] = e.target.value; this.setState({ catCap: o }); },
-        note: note, noteStyle: 'font-size:13px;line-height:1.5;color:' + (over ? '#9B2C22' : '#3F4A43'),
-        hasEdits: hasEdits,
+        note: note, noteStyle: 'font-size:13px;line-height:1.4;color:' + (over ? '#9B2C22' : '#3F4A43'),
+        hasEdits: hasEdits, noteRow: hasCap || hasEdits,
         autoReset: () => { const cc = Object.assign({}, this.state.catCap); delete cc[c.id]; const qo = Object.assign({}, this.state.qtyOv); ids.forEach((k) => { delete qo[k]; }); this.setState({ catCap: cc, qtyOv: qo }); },
-        rows: c.rows
+        rows: c.rows, ownRows: c.ownRows, hasOwn: c.ownRows.length > 0,
+        addLabel: '+ নিজের ' + c.title.split(' · ')[0].replace(' ও ', '/') + ' প্রোডাক্ট',
+        openForm: () => this.setState({ ownForm: { cat: c.id, name: '', qty: '', price: '', err: '' } }),
+        showAdd: !formOpen, formOpen: formOpen, formName: formOpen ? f.name : '', formQty: formOpen ? f.qty : '', formPrice: formOpen ? f.price : '', formErr: formOpen ? f.err : '',
+        onFormName: (e) => setF({ name: e.target.value, err: '' }), onFormQty: (e) => setF({ qty: e.target.value }), onFormPrice: (e) => setF({ price: e.target.value }),
+        cancelForm: () => this.setState({ ownForm: null }),
+        saveForm: () => {
+          const d = this.state.ownForm; const name = (d.name || '').trim();
+          if (!name) { setF({ err: 'প্রোডাক্টের নাম লিখুন।' }); return; }
+          const m = Math.max(0, Math.round(Number(d.price) || 0));
+          const id = 'x' + this.state.extraSeq;
+          this.setState({ extras: this.state.extras.concat([{ id: id, name: name, qty: (d.qty || '').trim(), price: Math.round(m * 7 / 30), mprice: m, cat: c.id }]), extraSeq: this.state.extraSeq + 1, ownForm: null });
+        }
       };
     });
     const mineSum = (catRaw.find((c) => c.fixedCat) || { sum: 0 }).sum;
     const fitAll = () => {
+      let xAll = 0;
+      catRaw.forEach((c) => { xAll += c.xsum; });
       const target = s.budget - Math.round(extrasSum * 30 / 7) - mineSum;
       const base = catRaw.filter((c) => !c.fixedCat);
       let cur = 0;
@@ -1961,7 +1928,7 @@ class Component extends DCLogic {
       if (cur <= 0 || target <= 0) return;
       const f = target / cur;
       const caps = {};
-      base.forEach((c) => { caps[c.id] = String(Math.max(0, Math.round(c.sum * f / 10) * 10)); });
+      base.forEach((c) => { caps[c.id] = String(Math.max(0, Math.round((c.sum * f + c.xsum) / 10) * 10)); });
       this.setState({ catCap: caps });
     };
     const leftNum = s.budget - catSum - Math.round(extrasSum * 30 / 7);
@@ -2009,6 +1976,15 @@ class Component extends DCLogic {
       resetPrices: () => this.setState({ priceOv: {} }),
       monthRows: rowsRaw,
       monthTitle: MONTHS[vmM] + ' ' + bn(vmY),
+      recNote: s.recNote || '',
+      weekOpen: s.weekOpen,
+      memEdit: s.memEdit,
+      weekCaret: s.weekOpen ? '▴' : '▾',
+      toggleWeekOpen: () => this.setState({ weekOpen: !this.state.weekOpen }),
+      weekHeadLabel: 'সপ্তাহ: ' + logRangeText,
+      weekHeadSub: curLog ? ('সেভ হয়েছে · কেনা ' + money(curLog.spent)) : 'খোলা আছে · আনুমানিক',
+      weekHeadAmount: money(curLog ? curLog.total : weekTotal),
+      weekHeadAria: 'বাজারের সপ্তাহ বেছে নিন, এখন ' + logRangeText,
       prevMonth: () => shiftMonth(-1),
       nextMonth: () => shiftMonth(1),
       monthSumText: money(monthSum),
@@ -2040,6 +2016,10 @@ class Component extends DCLogic {
       customIng: !!pr.custom,
       catRows: catRows,
       budgetLeftText: budgetLeftText,
+      storeOpen: s.storeOpen, storeCaret: s.storeOpen ? '▲' : '▼',
+      storeToggle: () => this.setState({ storeOpen: !this.state.storeOpen }),
+      storeNow: (storeList.find((x) => x.on) || storeList[0]).name + ' · ' + (storeList.find((x) => x.on) || storeList[0]).total,
+      catTabs: catRows, selCatRow: catRows.find((c) => c.on) || catRows[0] || { rows: [], ownRows: [] },
       chartOpen: s.chartOpen,
       chartClosed: !s.chartOpen,
       chartToggleText: s.chartOpen ? 'চার্ট লুকান' : 'চার্ট দেখুন',
@@ -2048,8 +2028,6 @@ class Component extends DCLogic {
       showMain: inApp,
       showFamily: inApp && s.tab === 'family',
       showBudget: inApp && s.tab === 'budget',
-      showGrocery: inApp && s.tab === 'grocery',
-      showRecipes: inApp && s.tab === 'recipes',
       showPlan: inApp && s.tab === 'plan',
       pageTitle: titles[s.tab],
       goApp: () => { this.setState({ screen: 'app', tab: 'family' }); this.openReminder(false); },
@@ -2071,11 +2049,11 @@ class Component extends DCLogic {
       addMember: () => {
         const id = this.state.nextId;
         const m = { id: id, name: 'সদস্য ' + bn(id), age: 30, sex: 'm', w: 65, h: 165, act: 'mod', goal: 'keep' };
-        this.applyPlan({ members: this.state.members.concat([m]), nextId: id + 1, selMember: id });
+        this.applyPlan({ members: this.state.members.concat([m]), nextId: id + 1, selMember: id, memEdit: true });
       },
       removeMember: () => {
         const rest = this.state.members.filter((m) => m.id !== sm.id);
-        this.applyPlan({ members: rest, selMember: rest[0].id });
+        this.applyPlan({ members: rest, selMember: rest[0].id, memEdit: false });
       },
 
       monthBudgetText: money(s.budget),
@@ -2159,6 +2137,9 @@ class Component extends DCLogic {
       avgPlanned: num(avgPlanned),
       avgPct: avgPct,
       avgBarStyle: 'height:100%;border-radius:999px;width:' + avgPct + '%;background:' + (avgGap.over ? '#A8451A' : '#3F7D2B'),
+      todayPlanned: num(todayK), todayPct: todayPct, todayCostText: money(todayC), todayStatus: todayGap.text,
+      todayBarStyle: 'height:100%;border-radius:999px;width:' + todayPct + '%;background:' + (todayGap.over ? '#A8451A' : '#3F7D2B'),
+      todayStatusStyle: 'margin:0;font-size:14px;font-weight:600;color:' + (todayGap.over ? '#9B2C22' : '#2E5F1F'),
       avgStatus: avgGap.text,
       avgStatusStyle: 'margin:0;font-size:16px;font-weight:600;color:' + (avgGap.over ? '#9B2C22' : '#2E5F1F'),
       weekRows: weekRows,
@@ -2175,7 +2156,7 @@ class Component extends DCLogic {
       selDayStatusStyle: 'margin:0;font-size:15px;font-weight:600;color:' + (selGap.over ? '#9B2C22' : '#2E5F1F'),
       regen: () => this.applyPlan({ seed: this.state.seed + 1 }),
 
-      showPopup: inApp && (s.remind || (s.tab === 'plan' && s.popup) || (s.tab === 'recipes' && recMode)),
+      showPopup: inApp && (s.remind || (s.tab === 'plan' && s.popup) || (s.tab === 'plan' && recMode)),
       dlgKey: (e) => {
         if (e.key === 'Escape') { e.preventDefault(); this.setState({ popup: false, recPopup: null, remind: false, memPopup: null }); return; }
         if (e.key !== 'Tab') return;

@@ -5,7 +5,7 @@ body { margin: 0; background: #FAF8F2; }
 /* Phone-sized pages (the app) are shown as a centred phone frame on wide screens
    and fill the whole screen on a real phone. */
 html:has(body.phone), body.phone { height: 100%; overflow: hidden; overscroll-behavior: none; }
-body.phone { background: #E9E4D6; }
+body.phone { background: linear-gradient(rgba(10,52,36,0.55),rgba(10,52,36,0.7)), url(bg.jpg) center/cover fixed #1d6b50; }
 body.phone #root { position: fixed; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 430px; margin: 0 auto; }
 body.phone #root > div { width: 100% !important; height: 100% !important; }
 

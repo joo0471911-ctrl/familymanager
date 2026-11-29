@@ -1,4 +1,4 @@
-# Thala — ফ্যামিলি মিল প্ল্যানার
+# ফ্যামিলি ম্যানেজার — ফ্যামিলি মিল প্ল্যানার
 
 বাংলাদেশি পরিবারের জন্য মাসিক বাজেট আর প্রত্যেক সদস্যের ক্যালোরি মিলিয়ে ৭ দিনের মিল প্ল্যান, গ্রোসারি লিস্ট ও রেসিপি।
 *A Bengali-first meal planner: monthly budget + per-member calories → weekly plan, grocery list, recipes.*
@@ -91,3 +91,16 @@ MIT
 - উপরে সার্চ বার, তারপর এডিট বাটন, তারপর ড্রপডাউন তীর। তীরে চাপলে কার্ডগুলো গুটানো বা খোলা যায়। পেজ খুললে সব কার্ড খোলা থাকে।
 - সাইটের তালিকা `App.dc.html` ও `Landing.dc.html`-এর `HUB_SITES` অংশে আছে। কার্ডের ছবি `hub-*.jpg` (এই ফোল্ডারেই রাখতে হবে)।
 - এডিট বাটনে নির্বাচিত কার্ডের নাম ও লিংক বদলানো, মোছা বা নতুন কার্ড যোগ করা যায়। পরিবর্তন ব্রাউজারে সেভ থাকে।
+
+## Three tabs (latest)
+The app now has only **ফ্যামিলি, বাজেট, প্ল্যান**. The grocery-list tab was removed; its weekly summary card ("এই সপ্তাহের বাজার") sits at the bottom of the budget tab. Recipes live inside the plan tab as three dropdowns (নাস্তা, দুপুর, রাত).
+
+## Latest changes
+- Budget tab compacted: one summary card with the monthly-budget stepper, a one-line store dropdown, section tabs; explanatory sentences removed.
+- Recipes (in the plan tab): "সেভ করুন" now puts the dish into **today's** matching meal (নাস্তা/দুপুর/রাত) and shows a confirmation.
+- Plan tab order: weekly chart → today's calories + cost → today's meals → regenerate → recipes.
+- Saves are flushed when the page is hidden/closed (no lost change within the 350 ms debounce).
+- Hub search now has a visible keyboard focus ring.
+
+## Brand
+Logo = `logo.png` (gold lock + coin with green ↑ income and red ↓ expense badges), poster background = `bg.jpg`. Used on the welcome screen, app header, landing page (header, hero, CTA, footer), calculator page, and as the page background behind the phone frame on desktop. Favicon/touch icons: `favicon-64.png`, `apple-touch-icon.png`.
