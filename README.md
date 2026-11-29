@@ -104,3 +104,12 @@ The app now has only **ফ্যামিলি, বাজেট, প্ল্�
 
 ## Brand
 Logo = `logo.png` (gold lock + coin with green ↑ income and red ↓ expense badges), poster background = `bg.jpg`. Used on the welcome screen, app header, landing page (header, hero, CTA, footer), calculator page, and as the page background behind the phone frame on desktop. Favicon/touch icons: `favicon-64.png`, `apple-touch-icon.png`.
+
+## Budget tab + hub (latest)
+- Budget tab tidied: one card (summary, monthly-budget stepper, store dropdown), two action buttons, and a 4-segment section switch; item rows wrap on very small screens.
+- Project hub restyled to the dark-green theme and limited to 6 cards (edit/add/delete still works; "reset" restores the 6).
+
+## প্ল্যান ট্যাব গোছানো
+- সাপ্তাহিক অংশ: ক্যালেন্ডার | চার্ট দেখুন এখন একটি segmented টগল, নিচে ৭ দিনের স্ট্রিপ (একই কার্ডে)।
+- আজকের ক্যালোরি, খরচ ও তিন বেলার খাবার এক কার্ডে; "নতুন করে সাজান" কার্ডের নিচে।
+- বাদ: "Weekly/Recipes/Regenerate" ইংরেজি লেবেল, "আজকের প্ল্যান · ৪ জন" লাইন, রেসিপির ব্যাখ্যার বাক্য।

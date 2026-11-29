@@ -47,10 +47,21 @@ function check(cond, msg) {
   await page.click('button[aria-label="পপ-আপ বন্ধ করুন"]');
   await page.waitForSelector('nav[aria-label="মূল মেনু"]');
   const tabs = await page.locator('nav[aria-label="মূল মেনু"] button > span:first-child').allTextContents();
-  check(tabs.join(',') === 'ফ্যামিলি,বাজেট,লিস্ট,রেসিপি,প্ল্যান', 'tab order: ' + tabs.join(' | '));
+  const recipes = async () => {
+    await page.click('nav >> text=প্ল্যান');
+    if (await page.locator('h2:has-text("তিন বেলা")').count() > 0) await page.click('button:has-text("← সাপ্তাহিক চার্ট")');
+    const heads = page.locator('button[aria-controls^="recSec_"]');
+    const n = await heads.count();
+    for (let i = 0; i < n; i++) if ((await heads.nth(i).getAttribute('aria-expanded')) !== 'true') await heads.nth(i).click();
+  };
+  check(tabs.join(',') === 'ফ্যামিলি,বাজেট,প্ল্যান', 'tab order: ' + tabs.join(' | '));
   check((await page.locator('nav[aria-label="মূল মেনু"] button').first().innerText()).includes('৪ জন'), 'Family tab shows member count');
   await shot('1-family');
 
+  check(await page.locator('#memberName').count() === 0, 'member edit panel is hidden until a member is tapped');
+  await page.locator('button[aria-pressed]:has-text("বাবা")').first().click();
+  await page.waitForSelector('#memberName');
+  check(await page.locator('#memPanel').count() === 1, 'tapping a member opens its edit panel');
   const nameInput = page.locator('#memberName');
   await nameInput.fill('আব্বু');
   check(await nameInput.inputValue() === 'আব্বু', 'typing in the name field keeps focus and value');
@@ -92,54 +103,28 @@ function check(cond, msg) {
   // low budget: local market follows the budget
   for (let i = 0; i < 33; i++) await page.click('button[aria-label="মাসিক বাজেট কমান"]');
   check(await page.locator('h1:has-text("মাসিক বাজেট")').count() === 1 && await page.locator('text=৳২,০০০').count() > 0, 'budget can go down to ৳২,০০০');
+  await page.click('button[aria-controls="storeBody"]');
   const localTotal = await page.locator('button[aria-pressed]:has-text("লোকাল বাজার")').innerText();
   const lt = Number(localTotal.replace(/[^০-৯]/g, '').replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)));
   check(lt >= 1800 && lt <= 2400, 'local market total follows the ৳২,০০০ budget: ' + localTotal.replace(/\n/g, ' '));
+  await page.click('button[aria-controls="storeBody"]');
   await shot('2b-budget-low');
   for (let i = 0; i < 33; i++) await page.click('button[aria-label="মাসিক বাজেট বাড়ান"]');
 
-  await page.click('nav >> text=লিস্ট');
-  await page.click('text=+ নিজের আইটেম যোগ করুন');
-  await page.fill('#itemName', 'লবণ');
-  await page.fill('#itemQty', '১ কেজি');
-  await page.fill('#itemPrice', '40');
-  await shot('3-grocery-form');
-  await page.click('text=লিস্টে যোগ করুন');
-  check(await page.locator('h2:has-text("আমার যোগ করা আইটেম")').count() === 1 && await page.locator('text=লবণ').count() > 0, 'own grocery item added');
-  await page.click('button[aria-label="লবণ মুছে ফেলুন"]');
-  check(await page.locator('h2:has-text("আমার যোগ করা আইটেম")').count() === 0, 'own grocery item removed');
+  // grocery tab is gone; its weekly summary card now sits under the budget
+  check(await page.locator('nav >> text=লিস্ট').count() === 0, 'no grocery tab any more');
+  await page.click('nav >> text=বাজেট');
+  check(await page.locator('text=এই সপ্তাহের বাজার').count() === 1, 'weekly shopping summary is shown under the budget');
+  check(await page.locator('text=Monthly budget').count() === 0 && await page.locator('text=Compare stores').count() === 0 && await page.locator('text=সপ্তাহে গড়ে').count() === 0, 'budget tab has no extra explanatory sentences');
+  check(await page.locator('text=মাসের হিসাব').count() === 0 && await page.locator('text=নিজের আইটেম যোগ করুন').count() === 0, 'grocery list parts are removed');
+  await shot('3-budget-bottom');
 
-  // header summary stays visible while scrolling
-  const hdr = page.locator('[aria-label="বাজারের সারসংক্ষেপ"]');
-  check(/কেনা/.test(await hdr.innerText()) && /বাকি/.test(await hdr.innerText()), 'grocery header shows কেনা/বাকি/মাসিক');
-  await page.evaluate(() => { document.querySelectorAll('div').forEach((d) => { if (d.scrollHeight > d.clientHeight + 50 && getComputedStyle(d).overflowY === 'auto') d.scrollTop = d.scrollHeight; }); });
-  const hb = await hdr.boundingBox();
-  check(hb && hb.y < 140 && hb.y >= 0, 'header summary is still visible after scrolling down');
-  await page.evaluate(() => { document.querySelectorAll('div').forEach((d) => { d.scrollTop = 0; }); });
 
-  // month box by date
-  check(await page.locator('h2:has-text("মাসের হিসাব")').count() === 1, 'month box is shown in the list tab');
-  await page.click('button:has-text("এই সপ্তাহ সেভ করুন")');
-  check(await page.locator('text=সেভ করা তালিকা').count() > 0, 'saved week shows its saved list');
-  const weekBtns = page.locator('button[aria-label^="সপ্তাহ "]');
-  const nWeeks = await weekBtns.count();
-  check(nWeeks >= 4, 'month shows ' + nWeeks + ' dated weeks');
-  let otherIdx = nWeeks - 1;
-  await weekBtns.nth(otherIdx).click();
-  if (await page.locator('text=এই সপ্তাহ এখনও সেভ হয়নি').count() === 0) { otherIdx = 0; await weekBtns.nth(otherIdx).click(); } // today may fall in the last week
-  check(await page.locator('text=এই সপ্তাহ এখনও সেভ হয়নি').count() > 0, 'another week opens as unsaved');
-  await page.click('button:has-text("এই সপ্তাহ সেভ করুন")');
-  await weekBtns.nth(otherIdx === 0 ? nWeeks - 1 : 0).click();
-  await weekBtns.nth(otherIdx).click();
-  check(await page.locator('text=সেভ করা তালিকা').count() > 0, 'a saved week can be opened again and its items seen');
-  await page.click('button:has-text("আপডেট করে সেভ করুন")');
-  check(/সেভ হয়েছে/.test(await page.locator('body').innerText()), 'saved week can be updated again');
-  await shot('3b-month');
-
-  await page.click('nav >> text=রেসিপি');
+  await recipes();
+  check(await page.locator('h2:has-text("রেসিপি")').count() === 1, 'recipes live inside the plan tab');
   await page.click('text=+ নিজের রেসিপি তৈরি করুন');
   await page.fill('#recName', 'শুটকি ভর্তা');
-  await page.click('button:has-text("রাত")');
+  await page.click('button[aria-pressed]:has-text("রাত")');
   await page.fill('#recIng', 'শুটকি, পেঁয়াজ, মরিচ');
   await shot('4-recipe-form');
   await page.click('text=রেসিপি সেভ করুন');
@@ -149,8 +134,12 @@ function check(cond, msg) {
   await page.click('button:has-text("বাতিল")');
 
   await page.click('nav >> text=প্ল্যান');
-  check(await page.locator('h2:has-text("সাপ্তাহিক চার্ট")').count() === 1, 'weekly chart shown');
-  check(await page.locator('text=৳').count() === 0, 'no taka amounts on the plan page');
+  check(await page.locator('button:has-text("ক্যালেন্ডার")').count() === 1, 'weekly toggle shown');
+  check(!/৳/.test((await page.locator('body').innerText()).split('রেসিপি')[0].replace(/আজকের খরচ\s*৳[০-৯,]+/, '')), 'plan shows taka only as today cost, nowhere else above recipes');
+  {
+    const ys = async (t) => (await page.locator('text=' + t).first().boundingBox()).y;
+    check(await ys('ক্যালেন্ডার') < await ys('আজকের খরচ') && await ys('আজকের খরচ') < await ys('আজকের খাবার'), 'plan order: weekly chart, today calories+cost, today meals');
+  }
   await shot('5-plan-week');
   check(await page.locator('button[aria-label^="শনিবার"][aria-label*=":"]').count() === 1, 'weekly chart is compact: day chips only until opened');
   await page.click('button:has-text("ক্যালেন্ডার")');
@@ -181,7 +170,7 @@ function check(cond, msg) {
   }
 
   console.log('Recipe popup → plan');
-  await page.click('nav >> text=রেসিপি');
+  await recipes();
   await page.click('button[aria-label^="মুড়ি"]');
   await page.waitForSelector('[role="dialog"]');
   check(await page.locator('[role="dialog"] svg').count() >= 1, 'recipe popup draws the plate for মুড়ি/দুধ type dishes');
@@ -211,8 +200,8 @@ function check(cond, msg) {
   await page.waitForSelector('nav[aria-label="মূল মেনু"]');
   check((await page.locator('nav button').first().innerText()).includes('৫ জন'), 'after reload: app opens directly with the saved family (৫ জন)');
   check(await page.locator('button[aria-label="আব্বু-এর ছবি দেখুন"] img').count() === 1, 'after reload: member photo is still there');
-  await page.click('nav >> text=লিস্ট');
-  check(await page.locator('text=/সেভ হয়েছে · কেনা/').count() >= 2, 'after reload: the saved weeks are still listed with their amounts');
+  await page.click('nav >> text=বাজেট');
+  check(await page.locator('text=এই সপ্তাহের বাজার').count() === 1, 'after reload: budget tab still shows the weekly summary');
   await page.click('nav >> text=প্ল্যান');
   await page.locator('button[aria-label^="মঙ্গলবার"][aria-label*=":"]').click();
   check(/মুড়ি/.test(await page.locator('button[aria-label^="রাত:"]').innerText()), 'after reload: the plan keeps the added recipe');
@@ -239,6 +228,7 @@ function check(cond, msg) {
   await p2.goto(BASE + '/?page=App');
   await p2.click('text=শুরু করুন');
   await p2.click('button[aria-label="পপ-আপ বন্ধ করুন"]');
+  await p2.locator('button[aria-pressed]:has-text("বাবা")').first().click();
   await p2.locator('#memberName').fill('বাবা-মা-পরীক্ষা');
   await p2.click('text=Google দিয়ে লগইন করুন');
   await p2.waitForSelector('text=লগইন আছে: Test User');
@@ -264,6 +254,7 @@ function check(cond, msg) {
   await p3.click('button[aria-label="পপ-আপ বন্ধ করুন"]');
   await p3.click('text=Google দিয়ে লগইন করুন');
   await p3.waitForSelector('text=ক্লাউড থেকে আপনার সেভ করা তথ্য আনা হয়েছে।');
+  await p3.locator('button[aria-pressed]:has-text("বাবা-মা-পরীক্ষা")').first().click();
   check(await p3.locator('#memberName').inputValue() === 'বাবা-মা-পরীক্ষা', 'cloud: a new device gets the same family after login');
   await ctx2.close(); await ctx3.close();
 
@@ -282,15 +273,32 @@ function check(cond, msg) {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(150);
   check(await page.locator('[role="dialog"]').count() === 0, 'Escape closes the dialog');
-  await page.click('nav >> text=রেসিপি');
-  await page.click('button[aria-pressed]:has-text("রাত")');
-  check(await page.locator('h2:has-text("নাস্তা · Breakfast")').count() === 0 && await page.locator('h2:has-text("রাত · Dinner")').count() === 1, 'recipe filter shows only dinner');
-  await page.click('button[aria-pressed]:has-text("সব")');
+  await page.click('nav >> text=প্ল্যান');
+  if (await page.locator('h2:has-text("তিন বেলা")').count() > 0) await page.click('button:has-text("← সাপ্তাহিক চার্ট")');
+  const secs = page.locator('button[aria-controls^="recSec_"]');
+  check(await secs.count() === 3, 'recipes are three dropdowns (নাস্তা, দুপুর, রাত)');
+  check(await page.locator('button[aria-label*="প্লেট ও বানানোর"]').count() === 0, 'recipe dropdowns are closed by default');
+  await secs.nth(2).click();
+  check(await secs.nth(2).getAttribute('aria-expanded') === 'true' && await page.locator('button[aria-label*="প্লেট ও বানানোর"]').count() > 0, 'tapping রাত opens only its recipes');
+  await secs.nth(2).click();
+  // saving a recipe puts it into today's matching meal
+  await secs.nth(0).click();
+  const bRows = page.locator('button[aria-label^="আজকের নাস্তা হিসেবে সেভ করুন:"]');
+  const nB = await bRows.count();
+  check(nB > 0, 'breakfast recipes offer a save-to-today button');
+  const pick = bRows.nth(nB - 1);
+  const pickLabel = (await pick.getAttribute('aria-label')).replace('আজকের নাস্তা হিসেবে সেভ করুন: ', '');
+  await pick.click();
+  check(await page.locator('[role=status]:has-text("আজকের নাস্তা বদলে হলো")').count() === 1, 'saving shows a confirmation');
+  const todayBox = page.locator('div:has(> h2:has-text("আজকের খাবার"))').first();
+  check((await todayBox.innerText()).includes(pickLabel), "saved breakfast now appears in today's meals: " + pickLabel);
+  check(await page.locator('button[aria-label^="আজকের নাস্তা হিসেবে সেভ করা আছে:"]').count() === 1, 'saved recipe is marked as saved for today');
+  await secs.nth(0).click();
   await page.click('nav >> text=ফ্যামিলি');
 
   console.log('Project hub');
   await page.click('nav >> text=ফ্যামিলি');
-  check(await page.locator('.hub-row [role="listitem"]').count() === 10, 'hub shows all cards when the page opens');
+  check(await page.locator('.hub-row [role="listitem"]').count() === 6, 'hub shows exactly 6 cards when the page opens');
   await page.click('button[aria-controls="hubBody"]');
   check(await page.locator('.hub-row').count() === 0, 'hub arrow collapses the cards');
   await page.click('button[aria-controls="hubBody"]');
@@ -306,23 +314,34 @@ function check(cond, msg) {
 
   console.log('Editable budget sections');
   await page.click('nav >> text=বাজেট');
-  const meatHdr = page.locator('button[aria-expanded]').filter({ hasText: 'মাংস ও মাছ' });
-  await meatHdr.click();
-  check(await page.locator('#cap_meat').count() === 1, 'meat section opens with its own budget field');
+  check(await page.locator('#storeBody').count() === 0, 'store box starts closed');
+  await page.click('button[aria-controls="storeBody"]');
+  check(await page.locator('#storeBody').count() === 1, 'store box opens as a dropdown');
+  await page.click('button[aria-controls="storeBody"]');
+  const secTabs = page.locator('div[aria-label="সেকশন বেছে নিন"] button');
+  check(await secTabs.count() >= 4, 'section tabs sit in one row: ' + await secTabs.count());
+  await secTabs.filter({ hasText: 'মাংস ও মাছ' }).click();
+  check(await page.locator('#cap_meat').count() === 1, 'meat tab shows its own budget field');
   await page.locator('#cap_meat').fill('2000');
-  const meatTxt = await meatHdr.innerText();
-  check(/২,০|১,৯/.test(meatTxt), 'section budget rescales the section total: ' + meatTxt.replace(/\s+/g, ' '));
+  check(/৳২,০|৳১,৯/.test(await secTabs.filter({ hasText: 'মাংস ও মাছ' }).innerText()), 'section budget rescales the section total');
   const q0 = await page.locator('input[id^="q_"]').first().inputValue();
   await page.locator('input[id^="t_"]').first().fill('500');
   const q1 = await page.locator('input[id^="q_"]').first().inputValue();
   check(q0 !== q1, 'editing the amount changes the quantity: ' + q0 + ' -> ' + q1);
+  await page.click('button:has-text("+ নিজের")');
+  await page.fill('#ownName', 'ইলিশ');
+  await page.fill('#ownPrice', '1500');
+  await page.click('button:has-text("যোগ করুন")');
+  check(await page.locator('text=ইলিশ').count() > 0, 'own product can be added in a section');
+  await page.click('button[aria-label="ইলিশ মুছে ফেলুন"]');
+  check(await page.locator('text=ইলিশ').count() === 0, 'own product can be removed');
   await page.locator('#budgetInput').fill('30000');
   check((await page.locator('#budgetInput').inputValue()) === '30000', 'monthly budget can be typed');
-  await page.click('button:has-text("সব অটো করুন")');
+  await page.click('button:has-text("সব অটো")');
   await page.click('nav >> text=প্ল্যান');
 
   console.log('Built-in dish photos');
-  await page.click('nav >> text=রেসিপি');
+  await recipes();
   const nRec = await page.locator('button[aria-label*="প্লেট ও বানানোর"]').count();
   check(nRec >= 70, 'recipe list has the new dishes: ' + nRec);
   check(await page.locator('img.thumb').count() >= 50, 'recipe rows show round thumbnails');
@@ -335,7 +354,7 @@ function check(cond, msg) {
   console.log('Calorie calculator');
   await page.goto(BASE + '/?page=Main');
   await page.waitForSelector('text=আমার পরিবারের খাবার পরিকল্পনা');
-  check(await page.locator('a:has-text("মিল প্ল্যানার খুলুন")').count() === 1, 'calculator links to the app');
+  check(await page.locator('a:has-text("ফ্যামিলি ম্যানেজার খুলুন")').count() === 1, 'calculator links to the app');
 
   check(errors.length === 0, 'no console or page errors' + (errors.length ? ': ' + errors.join(' / ') : ''));
   await browser.close();

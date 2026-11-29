@@ -45,7 +45,7 @@ summary::-webkit-details-marker{display:none}
 </nav>
 </header>
 <div style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:0 20px 8px">
-<section aria-label="প্রজেক্ট হাব" class="hub" style="box-sizing:border-box;width:100%;border-radius:24px;border:1px solid rgba(255,255,255,0.14);overflow:hidden;padding:14px 14px 16px;background:radial-gradient(circle at 50% 18%,rgba(168,85,247,0.16) 0%,transparent 45%),radial-gradient(circle at 50% 70%,rgba(34,255,136,0.12) 0%,transparent 55%),linear-gradient(180deg,#0B0F14 0%,#0E141C 62%,#080B0F 100%);color:#FFFFFF;font-family:'Noto Sans Bengali','Noto Sans',system-ui,sans-serif;box-shadow:0 18px 44px rgba(0,0,0,0.35)">
+<section aria-label="প্রজেক্ট হাব" class="hub" style="box-sizing:border-box;width:100%;border-radius:24px;border:1px solid rgba(255,255,255,0.14);overflow:hidden;padding:14px 14px 16px;background:radial-gradient(circle at 50% 14%,rgba(92,190,96,0.30) 0%,transparent 52%),radial-gradient(circle at 50% 78%,rgba(34,255,136,0.10) 0%,transparent 58%),linear-gradient(180deg,#0F4230 0%,#0A2F23 62%,#072219 100%);color:#FFFFFF;font-family:'Noto Sans Bengali','Noto Sans',system-ui,sans-serif;box-shadow:0 14px 34px rgba(10,52,36,0.30)">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
 <h2 style="margin:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:0.14em;color:#C9D4DF"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#22FF88;box-shadow:0 0 10px #22FF88"></span>PROJECT HUB</h2>
 <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
@@ -60,7 +60,7 @@ summary::-webkit-details-marker{display:none}
 <sc-if value="{{hub.open}}" hint-placeholder-val="{{true}}">
 <div id="hubBody" class="hub-body">
 <div style="text-align:center;margin:12px auto 10px;max-width:520px">
-<h3 style="margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-0.01em;text-transform:uppercase">{{hub.titleStart}} <span style="background:linear-gradient(90deg,#5CE1E6 0%,#A855F7 52%,#FF6B6B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent">ONE HUB</span></h3>
+<h3 style="margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-0.01em;text-transform:uppercase">{{hub.titleStart}} <span style="background:linear-gradient(90deg,#B9F6CA 0%,#22FF88 50%,#FBBF24 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent">ONE HUB</span></h3>
 <p style="margin:6px 0 0;font-size:14px;line-height:1.5;color:#B4BFCB">কার্ডে একবার ট্যাপ করলে ফোকাস হবে, "খুলুন" চাপলে সাইট খুলবে।</p>
 </div>
 <div role="list" aria-label="প্রজেক্ট কার্ড" class="hub-row" style="display:flex;align-items:center;gap:12px;overflow-x:auto;overflow-y:hidden;padding:12px 6px 14px">
@@ -290,22 +290,18 @@ const HUB_SITES = [
   { id: 'zoni', name: 'ZONI SKIN CARE', url: 'https://zoniskincare.vercel.app/', photo: 'cosmetics', theme: 'pink' },
   { id: 'dovashi', name: 'DOVASHI LIVE', url: 'https://dovashi.vercel.app/', photo: 'quran', theme: 'emerald' },
   { id: 'hill', name: 'HILL ECO TOURISM', url: 'https://hillecotourism.vercel.app/', photo: '', theme: 'teal' },
-  { id: 'verandah', name: 'MODERN VERANDAH', url: 'https://modernverandah.vercel.app/', photo: '', theme: 'gold' },
-  { id: 'shed', name: 'VENTILATED SHED', url: 'https://ventilatedshed.vercel.app/', photo: '', theme: 'indigo' },
   { id: 'gz', name: 'GUANGZHOU SOURCING', url: 'https://gzsourcing.vercel.app/', photo: 'spices', theme: 'crimson' },
-  { id: 'airgds', name: 'AIR TICKETING GDS', url: 'https://airgds.vercel.app/', photo: 'baggage', theme: 'holo' },
-  { id: 'ielts', name: 'IELTS VOCAB HUB', url: 'https://ieltsvocab.vercel.app/', photo: '', theme: 'cyber' },
-  { id: 'propertybd', name: 'PROPERTY BD', url: 'https://propertybd.vercel.app/', photo: '', theme: 'emerald' }
+  { id: 'airgds', name: 'AIR TICKETING GDS', url: 'https://airgds.vercel.app/', photo: 'baggage', theme: 'holo' }
 ];
 const HUB_GRAD = {
-  holo: 'radial-gradient(circle at 30% 20%,rgba(92,225,230,.72),transparent 55%),radial-gradient(circle at 75% 30%,rgba(244,114,182,.68),transparent 55%),linear-gradient(165deg,#312E81 0%,#090D16 100%)',
-  cyber: 'radial-gradient(circle at 50% 25%,rgba(56,189,248,.55),transparent 60%),linear-gradient(165deg,#0C4A6E 0%,#082F49 55%,#090D16 100%)',
-  crimson: 'radial-gradient(circle at 50% 25%,rgba(244,63,94,.5),transparent 60%),linear-gradient(165deg,#4C0519 0%,#2E1065 60%,#090D16 100%)',
-  gold: 'radial-gradient(circle at 50% 25%,rgba(251,191,36,.48),transparent 60%),linear-gradient(165deg,#451A03 0%,#291508 60%,#090D16 100%)',
-  pink: 'radial-gradient(circle at 50% 25%,rgba(236,72,153,.55),transparent 60%),linear-gradient(165deg,#500724 0%,#3B0764 60%,#090D16 100%)',
-  emerald: 'radial-gradient(circle at 50% 25%,rgba(34,255,136,.42),transparent 60%),linear-gradient(165deg,#064E3B 0%,#022C22 60%,#090D16 100%)',
-  indigo: 'radial-gradient(circle at 50% 25%,rgba(129,140,248,.5),transparent 60%),linear-gradient(165deg,#1E1B4B 0%,#0F172A 60%,#090D16 100%)',
-  teal: 'radial-gradient(circle at 50% 25%,rgba(45,212,191,.48),transparent 60%),linear-gradient(165deg,#134E4A 0%,#042F2E 60%,#090D16 100%)'
+  holo: 'radial-gradient(circle at 30% 20%,rgba(92,225,230,.72),transparent 55%),radial-gradient(circle at 75% 30%,rgba(244,114,182,.68),transparent 55%),linear-gradient(165deg,#312E81 0%,#072219 100%)',
+  cyber: 'radial-gradient(circle at 50% 25%,rgba(56,189,248,.55),transparent 60%),linear-gradient(165deg,#0C4A6E 0%,#082F49 55%,#072219 100%)',
+  crimson: 'radial-gradient(circle at 50% 25%,rgba(244,63,94,.5),transparent 60%),linear-gradient(165deg,#4C0519 0%,#2E1065 60%,#072219 100%)',
+  gold: 'radial-gradient(circle at 50% 25%,rgba(251,191,36,.48),transparent 60%),linear-gradient(165deg,#451A03 0%,#291508 60%,#072219 100%)',
+  pink: 'radial-gradient(circle at 50% 25%,rgba(236,72,153,.55),transparent 60%),linear-gradient(165deg,#500724 0%,#3B0764 60%,#072219 100%)',
+  emerald: 'radial-gradient(circle at 50% 25%,rgba(34,255,136,.42),transparent 60%),linear-gradient(165deg,#064E3B 0%,#022C22 60%,#072219 100%)',
+  indigo: 'radial-gradient(circle at 50% 25%,rgba(129,140,248,.5),transparent 60%),linear-gradient(165deg,#1E1B4B 0%,#0F172A 60%,#072219 100%)',
+  teal: 'radial-gradient(circle at 50% 25%,rgba(45,212,191,.48),transparent 60%),linear-gradient(165deg,#134E4A 0%,#042F2E 60%,#072219 100%)'
 };
 const HUB_ACCENT = { holo: '#5CE1E6', cyber: '#38BDF8', crimson: '#FB7185', gold: '#FBBF24', pink: '#F472B6', emerald: '#22FF88', indigo: '#A5B4FC', teal: '#2DD4BF' };
 const HUB_INIT = { open: true, active: 0, query: '', edit: null };
