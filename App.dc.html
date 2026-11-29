@@ -64,9 +64,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[r
 <sc-if value="{{showMain}}" hint-placeholder-val="{{false}}">
 <div style="flex:1;min-height:0;display:flex;flex-direction:column">
 
-<div style="padding:18px 20px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #E3DECF;background:#FAF8F2">
-<h1 style="margin:0;font-size:22px;font-weight:700;min-width:0">{{pageTitle}}</h1>
-<span style="display:flex;align-items:center;gap:6px;flex:none"><img src="logo.png" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:8px"><span style="font-size:14px;font-weight:700;color:#2E5F1F;white-space:nowrap">ফ্যামিলি ম্যানেজার</span></span>
+<div style="padding:14px 20px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #E3DECF;background:#FAF8F2">
+<h1 style="margin:0;display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;color:#2E5F1F;white-space:nowrap"><img src="logo.png" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:11px">ফ্যামিলি ম্যানেজার</h1>
 </div>
 
 
@@ -251,19 +250,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[r
 
 <sc-if value="{{showBudget}}" hint-placeholder-val="{{false}}">
 <div style="display:flex;flex-direction:column;gap:10px">
-<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:26px;font-weight:700;color:#2E5F1F;line-height:1.2">{{monthTotalText}} <span style="font-size:15px;font-weight:500;color:#55605A">/ {{monthBudgetText}}</span></span>
-<div role="progressbar" aria-label="মাসিক বাজেটের কত অংশ খরচ হচ্ছে" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="height:10px;border-radius:999px;background:#E9E4D6;overflow:hidden"><div style="{{barStyle}}"></div></div>
-<p style="{{budgetStatusStyle}}">{{budgetStatus}}</p>
-<sc-if value="{{fitNote}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;line-height:1.5;color:#7A4B00;background:#FFF3D6;border-radius:14px;padding:8px 12px">{{fitNote}}</p></sc-if>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #EEEADF;padding-top:12px">
-<label for="budgetInput" style="font-size:15px;font-weight:700">মাসিক বাজেট</label>
-<span style="display:flex;align-items:center;gap:2px;background:#F1EEE3;border-radius:16px;padding:4px">
+<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap">
+<span style="font-size:22px;font-weight:700;color:#2E5F1F;line-height:1.2">{{monthTotalText}} <span style="font-size:13px;font-weight:500;color:#55605A">/ {{monthBudgetText}}</span></span>
+<span style="display:flex;align-items:center;gap:2px;background:#F1EEE3;border-radius:14px;padding:2px">
 <button type="button" onClick="{{budgetDec}}" aria-label="মাসিক বাজেট কমান" style="width:44px;height:44px;border-radius:12px;border:none;background:transparent;font-size:24px;cursor:pointer;color:#1E2A22">−</button>
-<span style="display:flex;align-items:center;gap:2px"><span aria-hidden="true" style="font-size:18px;font-weight:700;color:#2E5F1F">৳</span><input id="budgetInput" type="number" inputmode="numeric" min="2000" step="500" value="{{budgetInputVal}}" onInput="{{budgetType}}" onBlur="{{budgetBlur}}" style="box-sizing:border-box;width:96px;min-height:44px;border:none;border-radius:12px;background:#FFFFFF;font-size:22px;font-weight:700;color:#2E5F1F;text-align:center"></span>
+<span style="display:flex;align-items:center;gap:2px"><span aria-hidden="true" style="font-size:17px;font-weight:700;color:#2E5F1F">৳</span><input id="budgetInput" type="number" inputmode="numeric" min="2000" step="500" aria-label="মাসিক বাজেট" value="{{budgetInputVal}}" onInput="{{budgetType}}" onBlur="{{budgetBlur}}" style="box-sizing:border-box;width:84px;min-height:44px;border:none;border-radius:12px;background:#FFFFFF;font-size:20px;font-weight:700;color:#2E5F1F;text-align:center"></span>
 <button type="button" onClick="{{budgetInc}}" aria-label="মাসিক বাজেট বাড়ান" style="width:44px;height:44px;border-radius:12px;border:none;background:#3F7D2B;font-size:24px;cursor:pointer;color:#FFFFFF">+</button>
 </span>
 </div>
+<div role="progressbar" aria-label="মাসিক বাজেটের কত অংশ খরচ হচ্ছে" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="height:8px;border-radius:999px;background:#E9E4D6;overflow:hidden"><div style="{{barStyle}}"></div></div>
+<p style="{{budgetStatusStyle}}">{{budgetStatus}}</p>
+<sc-if value="{{fitNote}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:13px;line-height:1.5;color:#7A4B00;background:#FFF3D6;border-radius:12px;padding:6px 10px">{{fitNote}}</p></sc-if>
 <div style="border-top:1px solid #EEEADF;padding-top:4px">
 <button type="button" onClick="{{storeToggle}}" aria-expanded="{{storeOpen}}" aria-controls="storeBody" style="width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0;border:none;background:transparent;cursor:pointer;text-align:left;color:#1E2A22;font-family:inherit">
 <span style="display:flex;align-items:center;gap:10px;min-width:0"><span style="font-size:13px;color:#55605A">দোকান</span><span style="font-size:15px;font-weight:700;min-width:0">{{storeNow}}</span></span>
@@ -286,15 +284,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[r
 </div>
 
 <div style="display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:17px;font-weight:700">মাসে কী কিনবেন</h2><span style="font-size:13px;color:#3F4A43">{{budgetLeftText}}</span></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-<button type="button" onClick="{{fitAll}}" style="min-height:44px;padding:0 10px;border-radius:12px;border:none;background:#3F7D2B;color:#FFFFFF;font-size:14px;font-weight:600;cursor:pointer">বাজেটে মিলিয়ে নিন</button>
-<button type="button" onClick="{{resetAllQty}}" style="min-height:44px;padding:0 10px;border-radius:12px;border:1.5px solid #C9C3B3;background:#FFFFFF;color:#1E2A22;font-size:14px;font-weight:600;cursor:pointer">সব অটো</button>
-</div>
-<div role="group" aria-label="সেকশন বেছে নিন" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#EEEADF;border-radius:16px;padding:4px">
+<div style="position:sticky;top:-16px;z-index:5;background:#FAF8F2;padding:12px 0 6px;margin-top:-10px">
+<div role="group" aria-label="সেকশন বেছে নিন" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#EEEADF;border-radius:16px;padding:4px;box-shadow:0 4px 10px rgba(30,42,34,0.12)">
 <sc-for list="{{catTabs}}" as="t" hint-placeholder-count="4">
 <button type="button" onClick="{{t.selectTab}}" aria-pressed="{{t.on}}" style="{{t.tabStyle}}"><span style="font-size:13px;font-weight:700;line-height:1.25;text-align:center">{{t.tabLabel}}</span><span style="{{t.totalStyle}}">{{t.tabTotal}}</span></button>
 </sc-for>
+</div>
 </div>
 <div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
 <sc-if value="{{selCatRow.editable}}" hint-placeholder-val="{{true}}">
@@ -342,6 +337,41 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[r
 <sc-if value="{{selCatRow.showAdd}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{selCatRow.openForm}}" style="align-self:flex-start;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px dashed #3F7D2B;background:#FFFFFF;color:#2E5F1F;font-size:15px;font-weight:600;cursor:pointer">{{selCatRow.addLabel}}</button></sc-if>
 </sc-if>
 </div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E3DECF;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px;font-weight:700">মাসে কী কিনবেন</h2><span style="font-size:13px;color:#3F4A43">{{budgetLeftText}}</span></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F1EEE3;border-radius:14px;padding:2px">
+<button type="button" onClick="{{buyPrev}}" aria-label="আগের মাস" style="width:44px;height:44px;border-radius:12px;border:none;background:transparent;font-size:22px;cursor:pointer;color:#1E2A22">‹</button>
+<span style="font-size:16px;font-weight:700">{{buyMonthText}}</span>
+<button type="button" onClick="{{buyNext}}" aria-label="পরের মাস" style="width:44px;height:44px;border-radius:12px;border:none;background:transparent;font-size:22px;cursor:pointer;color:#1E2A22">›</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button type="button" onClick="{{saveBuy}}" style="min-height:44px;padding:0 10px;border-radius:12px;border:none;background:#3F7D2B;color:#FFFFFF;font-size:15px;font-weight:700;cursor:pointer">সেভ করুন</button>
+<button type="button" onClick="{{toggleLog}}" aria-expanded="{{logOpen}}" aria-controls="buyLog" style="min-height:44px;padding:0 10px;border-radius:12px;border:1.5px solid #3F7D2B;background:#FFFFFF;color:#2E5F1F;font-size:15px;font-weight:700;cursor:pointer">সেভ করা তালিকা {{logCaret}}</button>
+</div>
+<div role="status"><sc-if value="{{buyNote}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;font-weight:600;color:#2E5F1F;background:#EAF3E2;border-radius:12px;padding:8px 12px">✓ {{buyNote}}</p></sc-if></div>
+<sc-if value="{{logOpen}}" hint-placeholder-val="{{false}}">
+<div id="buyLog" style="display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{logEmpty}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;color:#55605A">এখনো কিছু সেভ করা হয়নি। উপরে মাস বেছে "সেভ করুন" চাপুন।</p></sc-if>
+<sc-for list="{{logMonths}}" as="m" hint-placeholder-count="2">
+<div style="border:1px solid #E3DECF;border-radius:14px;overflow:hidden">
+<button type="button" onClick="{{m.toggle}}" aria-expanded="{{m.open}}" style="width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border:none;background:#FAF8F2;cursor:pointer;text-align:left;font-family:inherit;color:#1E2A22"><span style="display:flex;flex-direction:column;gap:1px"><span style="font-size:16px;font-weight:700">{{m.title}}</span><span style="font-size:12px;color:#55605A">{{m.count}}</span></span><span style="display:flex;align-items:center;gap:8px"><span style="font-size:16px;font-weight:700;color:#2E5F1F">{{m.total}}</span><span aria-hidden="true">{{m.caret}}</span></span></button>
+<sc-if value="{{m.open}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;padding:2px 12px 8px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0">
+<button type="button" onClick="{{m.pdf}}" aria-label="{{m.pdfLabel}}" style="min-height:44px;border-radius:12px;border:1.5px solid #3F7D2B;background:#FFFFFF;color:#2E5F1F;font-size:14px;font-weight:700;cursor:pointer">PDF ডাউনলোড</button>
+<a href="{{m.gmail}}" target="_blank" rel="noopener noreferrer" aria-label="{{m.gmailLabel}}" style="min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1.5px solid #3F7D2B;background:#FFFFFF;color:#2E5F1F;font-size:14px;font-weight:700;text-decoration:none">Gmail-এ পাঠান</a>
+</div>
+<sc-for list="{{m.items}}" as="i" hint-placeholder-count="4">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:1px solid #EEEADF;padding:6px 0"><span style="min-width:0;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">{{i.name}}</span><span style="font-size:12px;color:#55605A">{{i.cat}} · {{i.qty}}</span></span><span style="font-size:15px;font-weight:700;flex:none">{{i.cost}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
 </div>
 
 <div style="display:flex;flex-direction:column;gap:10px">
@@ -928,14 +958,13 @@ const MEM_OFF = MEM_BASE + 'border:1.5px solid #D8D2C2;background:#FFFFFF;';
 const TAB_BASE = 'flex:1 1 0;min-width:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:none;background:transparent;cursor:pointer;padding:0;';
 
 const STORE_KEY = 'thala.v1';
-const HUB_IMG = { abc: 'hub-abc.jpg', cosmetics: 'hub-cosmetics.jpg', quran: 'hub-quran.jpg', spices: 'hub-spices.jpg', baggage: 'hub-baggage.jpg' };
+const HUB_IMG = { abc: 'hub-abc.jpg', cosmetics: 'hub-cosmetics.jpg', quran: 'hub-quran.jpg' };
 const HUB_SITES = [
-  { id: 'amarboi', name: 'KIDS LEARNING', url: 'https://amarboi.netlify.app/', photo: 'abc', theme: 'cyber' },
+  { id: 'amarboi', name: 'KIDS LEARNING', url: 'https://amarboi-one.vercel.app/', photo: 'abc', theme: 'cyber' },
   { id: 'zoni', name: 'ZONI SKIN CARE', url: 'https://zoniskincare.vercel.app/', photo: 'cosmetics', theme: 'pink' },
-  { id: 'dovashi', name: 'DOVASHI LIVE', url: 'https://dovashi.vercel.app/', photo: 'quran', theme: 'emerald' },
-  { id: 'hill', name: 'HILL ECO TOURISM', url: 'https://hillecotourism.vercel.app/', photo: '', theme: 'teal' },
-  { id: 'gz', name: 'GUANGZHOU SOURCING', url: 'https://gzsourcing.vercel.app/', photo: 'spices', theme: 'crimson' },
-  { id: 'airgds', name: 'AIR TICKETING GDS', url: 'https://airgds.vercel.app/', photo: 'baggage', theme: 'holo' }
+  { id: 'quran', name: 'BANGLA QURAN', url: 'https://bangla-quarn.vercel.app/', photo: 'quran', theme: 'emerald' },
+  { id: 'fm', name: 'FAMILY MANAGER', url: 'https://familymanger.vercel.app/', photo: '', theme: 'gold' },
+  { id: 'bsa', name: '2BSA', url: 'https://2bsa.netlify.app/', photo: '', theme: 'holo' }
 ];
 const HUB_GRAD = {
   holo: 'radial-gradient(circle at 30% 20%,rgba(92,225,230,.72),transparent 55%),radial-gradient(circle at 75% 30%,rgba(244,114,182,.68),transparent 55%),linear-gradient(165deg,#312E81 0%,#072219 100%)',
@@ -1041,7 +1070,7 @@ function hubVals(c) {
     }
   };
 }
-const PERSIST = ['hubData', 'members', 'selMember', 'nextId', 'budget', 'store', 'excl', 'seed', 'plan', 'saved', 'checked', 'extras', 'extraSeq', 'myRecipes', 'recSeq', 'priceOv', 'qtyOv', 'catCap', 'weekStart', 'weekLog', 'weekChecked', 'dishPhotos'];
+const PERSIST = ['hubData', 'members', 'selMember', 'nextId', 'budget', 'store', 'excl', 'seed', 'plan', 'saved', 'checked', 'extras', 'extraSeq', 'myRecipes', 'recSeq', 'priceOv', 'qtyOv', 'catCap', 'weekStart', 'weekLog', 'weekChecked', 'dishPhotos', 'buyLog'];
 function lsRead() {
   try { return JSON.parse(window.localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; }
 }
@@ -1091,6 +1120,38 @@ function pickFile(e, done) {
 }
 function bn(n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); }
 const MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function buyGroups(items) {
+  const g = []; const idx = {};
+  items.forEach(function (i) { if (idx[i.cat] === undefined) { idx[i.cat] = g.length; g.push({ cat: i.cat, rows: [] }); } g[idx[i.cat]].rows.push(i); });
+  return g;
+}
+function buyText(title, e, tail) {
+  const lines = [];
+  buyGroups(e.items).forEach(function (g) {
+    lines.push('', g.cat);
+    g.rows.forEach(function (i) { lines.push('- ' + i.name + ' · ' + i.qty + ' · ' + money(i.cost)); });
+  });
+  return { head: 'ফ্যামিলি ম্যানেজার · ' + title + '\nমোট ' + money(e.total) + ' (বাজেট ' + money(e.budget) + ')', lines: lines, tail: tail };
+}
+function buyGmail(title, e) {
+  const t = buyText(title, e);
+  const su = 'ফ্যামিলি ম্যানেজার: ' + title + ' বাজারের তালিকা';
+  const mk = function (n, cut) { return 'https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(t.head + '\n' + t.lines.slice(0, n).join('\n') + (cut ? '\n\n…বাকি আইটেম PDF-এ দেখুন।' : '')); };
+  let n = t.lines.length; let u = mk(n, false);
+  while (u.length > 7000 && n > 3) { n -= 3; u = mk(n, true); }
+  return u;
+}
+function buyPdf(title, e) {
+  const rows = buyGroups(e.items).map(function (g) {
+    return '<h2>' + esc(g.cat) + '</h2><table>' + g.rows.map(function (i) { return '<tr><td>' + esc(i.name) + '</td><td>' + esc(i.qty) + '</td><td class="r">' + esc(money(i.cost)) + '</td></tr>'; }).join('') + '</table>';
+  }).join('');
+  const html = '<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>ফ্যামিলি ম্যানেজার - ' + esc(title) + '</title>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">' +
+    '<style>@page{margin:16mm}body{font-family:"Noto Sans Bengali","Noto Sans",system-ui,sans-serif;color:#1E2A22;margin:0}h1{font-size:22px;color:#2E5F1F;margin:0 0 4px}p{margin:0 0 14px;font-size:14px}h2{font-size:16px;color:#2E5F1F;margin:16px 0 4px;border-bottom:1px solid #C9C3B3;padding-bottom:2px}table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}td:nth-child(1){width:46%}td:nth-child(2){width:30%}td{padding:4px 0;border-bottom:1px solid #EEEADF}td.r{text-align:right;font-weight:700}tr{break-inside:avoid}.tot{margin-top:16px;font-size:18px;font-weight:700;text-align:right}</style></head><body>' +
+    '<h1>ফ্যামিলি ম্যানেজার</h1><p>' + esc(title) + ' · বাজেট ' + esc(money(e.budget)) + '</p>' + rows + '<div class="tot">মোট ' + esc(money(e.total)) + '</div></body></html>';
+  return html;
+}
 const MONTHS_S = ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে'];
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function dkey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
@@ -1123,7 +1184,7 @@ class Component extends DCLogic {
     this.state = {
       screen: 'welcome', tab: 'family', store: 'local', budget: 18000,
       hub: HUB_INIT, hubData: HUB_DATA0,
-      priceOv: {}, qtyOv: {}, catCap: {}, catOpen: { veg: true }, catSel: 'veg', ownForm: null, recSecOpen: {}, recNote: '', storeOpen: false, weekOpen: false, memEdit: false, budgetDraft: null, showPrices: false, weekStart: dkey(satOf(new Date())), weekLog: {}, weekChecked: {}, viewMonth: '', calOpen: false, calMonth: '', remind: false, remindSlot: null, memPopup: null, dishPhotos: {}, chartOpen: false,
+      priceOv: {}, qtyOv: {}, catCap: {}, catOpen: { veg: true }, catSel: 'veg', ownForm: null, recSecOpen: {}, recNote: '', storeOpen: false, weekOpen: false, memEdit: false, budgetDraft: null, showPrices: false, weekStart: dkey(satOf(new Date())), weekLog: {}, weekChecked: {}, viewMonth: '', calOpen: false, calMonth: '', remind: false, remindSlot: null, memPopup: null, dishPhotos: {}, chartOpen: false, buyLog: {}, buyMonth: '', logOpen: false, logMonthOpen: {}, buyNote: '',
       members: members, selMember: 1, nextId: 5,
       recPopup: null, addSlot: 1, addDay: 0,
       excl: {}, seed: 0, plan: [], sel: 1, saved: {}, checked: {}, planView: 'week', popup: false,
@@ -1182,6 +1243,21 @@ class Component extends DCLogic {
     const flush = () => { if (this.__saveTimer) { clearTimeout(this.__saveTimer); this.__saveTimer = 0; try { this.saveNow(); } catch (e) { /* ignore */ } } };
     window.addEventListener('pagehide', flush);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+  }
+
+  printPdf(title, e) {
+    try {
+      const f = document.createElement('iframe');
+      f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+      f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+      const done = () => { try { document.body.removeChild(f); } catch (x) {} };
+      f.onload = () => {
+        const w = f.contentWindow; const go = () => { try { w.focus(); w.print(); } catch (x) { this.setState({ buyNote: 'PDF খুলতে পারেনি। ব্রাউজারের প্রিন্ট থেকে PDF সেভ করুন।' }); } setTimeout(done, 60000); };
+        if (w.document.fonts && w.document.fonts.ready) { Promise.race([w.document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(go); } else go();
+      };
+      f.srcdoc = buyPdf(title, e);
+      document.body.appendChild(f);
+    } catch (x) { this.setState({ buyNote: 'PDF তৈরি করা যায়নি।' }); }
   }
 
   queueSave() {
@@ -1496,7 +1572,6 @@ class Component extends DCLogic {
     const selGap = this.gap(selDayPlanned, famNeed);
     const selDayPct = Math.min(100, Math.round((selDayPlanned / famNeed) * 100));
 
-    const titles = { family: 'ফ্যামিলি', budget: 'মাসিক বাজেট', grocery: 'গ্রোসারি লিস্ট', recipes: 'রেসিপি', plan: (s.weekStart === dkey(satOf(new Date())) ? 'এই সপ্তাহের প্ল্যান' : 'প্ল্যান · ' + dshort(pkey(s.weekStart)) + ' – ' + dshort(addDays(pkey(s.weekStart), 6))) };
 
     const storeList = STORES.map((x) => ({
       name: x.n, note: x.note, on: x.id === s.store,
@@ -1840,6 +1915,8 @@ class Component extends DCLogic {
         const bump = (d) => { const cur = Math.round(it.q * 30 / 7 * ui.f * 100) / 100; const nv = Math.max(0, Math.round((cur + d * ui.step) * 100) / 100); setOv(String(nv), 'q'); };
         const inpStyle = (on, w) => 'box-sizing:border-box;width:' + w + 'px;min-height:44px;padding:0 8px;border-radius:10px;font-size:16px;font-weight:600;text-align:right;color:#1E2A22;background:#FFFFFF;border:' + (on ? '2px solid #3F7D2B' : '1.5px solid #C9C3B3');
         return {
+          snapCost: Math.round(cost),
+          snapQty: fixedCat ? fmtQty(ing, it.q * 30 / 7) : bn(shownQ) + ' ' + ui.label,
           name: ing.n, editable: !fixedCat, readonly: fixedCat,
           priceNote: fixedCat ? '' : money(ing.p * mult) + ' / ' + (ing.u === 'ডজন' ? 'ডজন' : ing.u),
           qty: fmtQty(ing, it.q * 30 / 7), cost: money(cost),
@@ -1857,6 +1934,7 @@ class Component extends DCLogic {
         const m = x.mprice !== undefined ? x.mprice : x.price * 30 / 7;
         xsum += m;
         return {
+          snapCost: Math.round(m), snapQty: x.qty || '—',
           name: x.name, qty: x.qty || 'পরিমাণ লেখা নেই', tId: 'ot_' + x.id, tLabel: x.name + ' মাসে কত টাকা', tVal: String(Math.round(m)),
           tStyle: 'box-sizing:border-box;width:92px;min-height:44px;padding:0 8px;border-radius:10px;font-size:16px;font-weight:600;text-align:right;color:#1E2A22;background:#FFFFFF;border:1.5px solid #C9C3B3',
           setT: (e) => { const v = Math.max(0, Math.round(Number(e.target.value) || 0)); this.setState({ extras: this.state.extras.map((y) => (y.id === x.id ? Object.assign({}, y, { mprice: v, price: Math.round(v * 7 / 30) }) : y)) }); },
@@ -1913,19 +1991,37 @@ class Component extends DCLogic {
         }
       };
     });
-    const mineSum = (catRaw.find((c) => c.fixedCat) || { sum: 0 }).sum;
-    const fitAll = () => {
-      let xAll = 0;
-      catRaw.forEach((c) => { xAll += c.xsum; });
-      const target = s.budget - Math.round(extrasSum * 30 / 7) - mineSum;
-      const base = catRaw.filter((c) => !c.fixedCat);
-      let cur = 0;
-      base.forEach((c) => { cur += c.sum; });
-      if (cur <= 0 || target <= 0) return;
-      const f = target / cur;
-      const caps = {};
-      base.forEach((c) => { caps[c.id] = String(Math.max(0, Math.round((c.sum * f + c.xsum) / 10) * 10)); });
-      this.setState({ catCap: caps });
+    const snapItems = [];
+    let snapTotal = 0;
+    catRaw.forEach((c) => {
+      const cn = c.title.split(' · ')[0];
+      c.rows.concat(c.ownRows).forEach((r) => { if (r.snapCost > 0) { snapItems.push({ cat: cn, name: r.name, qty: r.snapQty, cost: r.snapCost }); snapTotal += r.snapCost; } });
+    });
+    const curMonth = todayKey.slice(0, 7);
+    const buyKey = s.buyMonth || curMonth;
+    const buyShift = (k, d) => { const a = k.split('-'); const dt = new Date(Number(a[0]), Number(a[1]) - 1 + d, 1); return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1); };
+    const buyMonthName = (k) => { const a = k.split('-'); return MONTHS[Number(a[1]) - 1] + ' ' + bn(a[0]); };
+    const okEntry = (e) => !!e && Array.isArray(e.items) && isFinite(e.total) && isFinite(e.budget);
+    const logKeys = Object.keys(s.buyLog || {}).filter((k) => /^\d{4}-\d{2}$/.test(k) && okEntry(s.buyLog[k])).sort().reverse();
+    const logMonths = logKeys.map((k) => {
+      const e = s.buyLog[k]; const op = !!s.logMonthOpen[k];
+      return {
+        title: buyMonthName(k), total: money(e.total), count: bn(e.items.length) + 'টি আইটেম · বাজেট ' + money(e.budget),
+        open: op, caret: op ? '▴' : '▾',
+        toggle: () => { const o = Object.assign({}, this.state.logMonthOpen); o[k] = !o[k]; this.setState({ logMonthOpen: o }); },
+        gmail: buyGmail(buyMonthName(k), e),
+        pdf: () => this.printPdf(buyMonthName(k), e),
+        pdfLabel: buyMonthName(k) + ' PDF ডাউনলোড', gmailLabel: buyMonthName(k) + ' Gmail-এ পাঠান',
+        items: e.items.map((i) => ({ cat: i.cat, name: i.name, qty: i.qty, cost: money(i.cost) }))
+      };
+    });
+    const saveBuy = () => {
+      if (!snapItems.length) { this.setState({ buyNote: 'সেভ করার মতো কিছু নেই।' }); return; }
+      const had = !!this.state.buyLog[buyKey];
+      const log = Object.assign({}, this.state.buyLog);
+      log[buyKey] = { items: snapItems, total: snapTotal, budget: s.budget, at: Date.now() };
+      const mo = Object.assign({}, this.state.logMonthOpen); mo[buyKey] = true;
+      this.setState({ buyLog: log, logOpen: true, logMonthOpen: mo, buyNote: buyMonthName(buyKey) + (had ? ' আপডেট হয়েছে: ' : ' সেভ হয়েছে: ') + money(snapTotal) });
     };
     const leftNum = s.budget - catSum - Math.round(extrasSum * 30 / 7);
     const budgetLeftText = leftNum >= 0 ? 'বাজেটে বাকি থাকছে ' + money(leftNum) : money(-leftNum) + ' বাজেটের বেশি';
@@ -2011,6 +2107,12 @@ class Component extends DCLogic {
       ingTitle: 'লাগবে · ' + sizeText + ' মিলে',
       customIng: !!pr.custom,
       catRows: catRows,
+      buyMonthText: buyMonthName(buyKey), buyNote: s.buyNote,
+      buyPrev: () => this.setState({ buyMonth: buyShift(buyKey, -1), buyNote: '' }),
+      buyNext: () => this.setState({ buyMonth: buyShift(buyKey, 1), buyNote: '' }),
+      saveBuy: saveBuy,
+      logOpen: s.logOpen, logCaret: s.logOpen ? '▴' : '▾', toggleLog: () => this.setState({ logOpen: !this.state.logOpen }),
+      logMonths: logMonths, logEmpty: !logKeys.length,
       budgetLeftText: budgetLeftText,
       storeOpen: s.storeOpen, storeCaret: s.storeOpen ? '▲' : '▼',
       storeToggle: () => this.setState({ storeOpen: !this.state.storeOpen }),
@@ -2027,7 +2129,6 @@ class Component extends DCLogic {
       showFamily: inApp && s.tab === 'family',
       showBudget: inApp && s.tab === 'budget',
       showPlan: inApp && s.tab === 'plan',
-      pageTitle: titles[s.tab],
       goApp: () => { this.setState({ screen: 'app', tab: 'family' }); this.openReminder(false); },
       goBudget: () => this.setState({ tab: 'budget' }),
       tabs: tabs,
@@ -2070,8 +2171,6 @@ class Component extends DCLogic {
       budgetInputVal: s.budgetDraft !== null && s.budgetDraft !== undefined ? String(s.budgetDraft) : String(s.budget),
       budgetType: (e) => { const raw = e.target.value; const v = Number(raw); if (raw !== '' && isFinite(v) && v >= 2000 && v <= 300000) this.applyPlan({ budget: Math.round(v), budgetDraft: raw }); else this.setState({ budgetDraft: raw }); },
       budgetBlur: () => this.setState({ budgetDraft: null }),
-      fitAll: fitAll,
-      resetAllQty: () => this.setState({ qtyOv: {}, catCap: {} }),
       storeList: storeList,
 
       checkedText: bn(doneCount) + '/' + bn(items.length + s.extras.length) + ' কেনা হয়েছে',

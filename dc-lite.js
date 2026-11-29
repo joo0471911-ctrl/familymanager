@@ -20,9 +20,7 @@
   var HOLE = /\{\{\s*([^{}]*?)\s*\}\}/g;
 
   var PAGES = {
-    Landing: 'Landing.dc.html',
-    App: 'App.dc.html',
-    Main: 'Main.dc.html'
+    App: 'App.dc.html'
   };
 
   /* ---------- values and templates ---------- */
@@ -250,7 +248,7 @@
 
   function currentPage() {
     var p = new URLSearchParams(location.search).get('page');
-    return PAGES[p] ? p : 'Landing';
+    return PAGES[p] ? p : 'App';
   }
 
   function show(name) {

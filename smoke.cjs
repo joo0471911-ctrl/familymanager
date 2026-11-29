@@ -27,14 +27,10 @@ function check(cond, msg) {
   });
   const shot = async (name) => { if (SHOTS) await page.screenshot({ path: SHOTS + '/' + name + '.png' }); };
 
-  console.log('Landing → App');
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(BASE + '/?page=Landing');
-  await page.waitForSelector('text=Eat well');
-  check(await page.locator('text=মাসে কত টাকা').count() > 0, 'landing mentions monthly budget');
-  await page.click('a:has-text("অ্যাপ খুলুন")');
+  console.log('Start');
+  await page.goto(BASE + '/');
   await page.waitForSelector('text=শুরু করুন');
-  check(page.url().includes('page=App'), 'landing button opens the app');
+  check(!page.url().includes('page='), 'site opens the app directly');
 
   console.log('App');
   await page.setViewportSize({ width: 390, height: 844 });
@@ -81,7 +77,7 @@ function check(cond, msg) {
   check(await page.locator('button[aria-label="আব্বু-এর ছবি দেখুন"] img').count() === 1, 'member card shows the uploaded photo');
 
   await page.click('nav >> text=বাজেট');
-  check(await page.locator('h1:has-text("মাসিক বাজেট")').count() === 1, 'budget page is monthly');
+  check(await page.locator('#budgetInput').count() === 1, 'budget page is monthly');
   check(await page.locator('text=৳১৮,০০০').count() > 0, 'default monthly budget ৳১৮,০০০');
   await page.click('button[aria-label="মাসিক বাজেট বাড়ান"]');
   check(await page.locator('text=৳১৮,৫০০').count() > 0, 'budget + button adds ৳৫০০');
@@ -102,7 +98,7 @@ function check(cond, msg) {
   await page.click('text=সবজি, মাছ, মাংসের দাম দেখুন ও এডিট করুন');
   // low budget: local market follows the budget
   for (let i = 0; i < 33; i++) await page.click('button[aria-label="মাসিক বাজেট কমান"]');
-  check(await page.locator('h1:has-text("মাসিক বাজেট")').count() === 1 && await page.locator('text=৳২,০০০').count() > 0, 'budget can go down to ৳২,০০০');
+  check(await page.locator('#budgetInput').count() === 1 && await page.locator('text=৳২,০০০').count() > 0, 'budget can go down to ৳২,০০০');
   await page.click('button[aria-controls="storeBody"]');
   const localTotal = await page.locator('button[aria-pressed]:has-text("লোকাল বাজার")').innerText();
   const lt = Number(localTotal.replace(/[^০-৯]/g, '').replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)));
@@ -298,7 +294,7 @@ function check(cond, msg) {
 
   console.log('Project hub');
   await page.click('nav >> text=ফ্যামিলি');
-  check(await page.locator('.hub-row [role="listitem"]').count() === 6, 'hub shows exactly 6 cards when the page opens');
+  check(await page.locator('.hub-row [role="listitem"]').count() === 5, 'hub shows exactly 5 cards when the page opens');
   await page.click('button[aria-controls="hubBody"]');
   check(await page.locator('.hub-row').count() === 0, 'hub arrow collapses the cards');
   await page.click('button[aria-controls="hubBody"]');
@@ -337,7 +333,26 @@ function check(cond, msg) {
   check(await page.locator('text=ইলিশ').count() === 0, 'own product can be removed');
   await page.locator('#budgetInput').fill('30000');
   check((await page.locator('#budgetInput').inputValue()) === '30000', 'monthly budget can be typed');
-  await page.click('button:has-text("সব অটো")');
+  await page.click('button:has-text("সেভ করুন")');
+  check(await page.locator('[role="status"]:has-text("সেভ হয়েছে")').count() === 1, 'budget save shows a confirmation');
+  check(await page.locator('#buyLog').count() === 1, 'saved list opens after saving');
+  check(await page.locator('#buyLog button[aria-expanded="true"]').count() === 1, 'saved month is expanded with its items');
+  check(await page.locator('#buyLog >> text=আলু').count() >= 1, 'saved list shows the item names');
+  const gm = await page.locator('#buyLog a:has-text("Gmail")').first().getAttribute('href');
+  check(/^https:\/\/mail\.google\.com\/mail\/\?view=cm/.test(gm) && gm.includes('body=') && gm.length < 7500, 'Gmail link is a valid compose link');
+  await page.locator('#buyLog button:has-text("PDF")').first().click();
+  await page.waitForSelector('iframe[srcdoc]', { state: 'attached' });
+  const pdfHtml = await page.locator('iframe[srcdoc]').first().getAttribute('srcdoc');
+  check(pdfHtml.includes('আলু') && pdfHtml.includes('মোট') && !/<script/i.test(pdfHtml), 'PDF page holds the saved items and total, no scripts');
+  await page.click('button[aria-label="পরের মাস"]');
+  await page.click('button:has-text("সেভ করুন")');
+  check(await page.locator('#buyLog button[aria-expanded]').count() === 2, 'a second month is saved separately');
+  await page.reload();
+  await page.waitForSelector('[role="dialog"]');
+  await page.click('button[aria-label="পপ-আপ বন্ধ করুন"]');
+  await page.click('nav >> text=বাজেট');
+  await page.click('button:has-text("সেভ করা তালিকা")');
+  check(await page.locator('#buyLog button[aria-expanded]').count() === 2, 'saved months survive a reload');
   await page.click('nav >> text=প্ল্যান');
 
   console.log('Built-in dish photos');
@@ -350,11 +365,6 @@ function check(cond, msg) {
   check(await page.evaluate(() => { const i = document.querySelector('[role="dialog"] img.dish-img'); return i.complete && i.naturalWidth > 100; }), 'built-in dish photo loads in the plate popup');
   check(await page.locator('[role="dialog"] >> text=ছবি সরান').count() === 0, 'no remove button for built-in photos');
   await page.keyboard.press('Escape');
-
-  console.log('Calorie calculator');
-  await page.goto(BASE + '/?page=Main');
-  await page.waitForSelector('text=আমার পরিবারের খাবার পরিকল্পনা');
-  check(await page.locator('a:has-text("ফ্যামিলি ম্যানেজার খুলুন")').count() === 1, 'calculator links to the app');
 
   check(errors.length === 0, 'no console or page errors' + (errors.length ? ': ' + errors.join(' / ') : ''));
   await browser.close();
